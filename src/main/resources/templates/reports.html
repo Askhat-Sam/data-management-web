@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Reports</title>
+
+    <style>
+        :root {
+            --primary: #004b58;
+            --primary-light: #336570;
+            --background: #f4f7f8;
+            --border: #dce4e7;
+            --text: #243238;
+            --muted: #6b7b82;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .topbar {
+            min-height: 64px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .page {
+            max-width: 1500px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            border: 0;
+            border-radius: 5px;
+            background: var(--primary);
+            color: white;
+            padding: 11px 17px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: var(--primary-light);
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+        }
+
+        .table-toolbar {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .report-count {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .search-box {
+            width: 260px;
+            max-width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-light);
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            table-layout: fixed;
+            white-space: nowrap;
+        }
+
+        thead {
+            background: #edf3f4;
+            color: var(--primary);
+        }
+
+        th, td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8edef;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        th {
+            position: relative;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        tbody tr:hover {
+            background: #f7fafb;
+        }
+
+        .subject-cell {
+            max-width: 320px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 12px;
+            background: #edf3f4;
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .empty-state {
+            padding: 42px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        /* Column resizing */
+
+        th .resizer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 7px;
+            height: 100%;
+            cursor: col-resize;
+            user-select: none;
+            z-index: 2;
+        }
+
+        th .resizer:hover,
+        th .resizer.active {
+            background: var(--primary-light);
+        }
+
+        body.resizing {
+            cursor: col-resize;
+            user-select: none;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .page {
+                margin: 22px auto;
+                padding: 0 12px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">SAFETY MANAGEMENT</div>
+</header>
+
+<main class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Safety Reports</h1>
+            <div class="subtitle">
+                Overview of reports recorded in the database
+            </div>
+        </div>
+
+        <a class="button" th:href="@{/reports/new}">
+            + New Report
+        </a>
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-toolbar">
+
+            <span class="report-count">
+                Total reports:
+                <strong th:text="${reports != null ? reports.size() : 0}">
+                    0
+                </strong>
+            </span>
+
+            <input
+                    id="reportSearch"
+                    class="search-box"
+                    type="search"
+                    placeholder="Search reports..."
+                    aria-label="Search reports">
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="reportsTable">
+
+                <!-- Initial column widths -->
+
+                <colgroup>
+                    <col style="width: 110px">
+                    <col style="width: 130px">
+                    <col style="width: 300px">
+                    <col style="width: 120px">
+                    <col style="width: 110px">
+                    <col style="width: 110px">
+                    <col style="width: 160px">
+                    <col style="width: 160px">
+                    <col style="width: 130px">
+                </colgroup>
+
+                <thead>
+                <tr>
+                    <th>Report ID</th>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Aircraft</th>
+                    <th>Airport</th>
+                    <th>Risk Level</th>
+                    <th>Report Type</th>
+                    <th>Event Group</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="report : ${reports}">
+
+                    <td th:text="${report.reportId}">
+                        16425
+                    </td>
+
+                    <td th:text="${report.reportDate != null ? #temporals.format(report.reportDate, 'dd-MMM-yyyy') : ''}">
+                        15-Dec-2026
+                    </td>
+
+                    <td class="subject-cell"
+                        th:text="${report.subject}"
+                        th:title="${report.subject}">
+                        Example report subject
+                    </td>
+
+                    <td th:text="${report.aircraftRegistration}">
+                        EI-ABC
+                    </td>
+
+                    <td th:text="${report.airportOfOccurrence}">
+                        ALA
+                    </td>
+
+                    <td th:text="${report.riskLevel != null ? report.riskLevel : '-'}">
+                        -
+                    </td>
+
+                    <td th:text="${report.kindOfReport}">
+                        Safety Report
+                    </td>
+
+                    <td th:text="${report.eventGroup}">
+                        Maintenance
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:text="${report.reportStatus != null ? report.reportStatus : 'Not assigned'}">
+                            Open
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${reports == null or #lists.isEmpty(reports)}">
+                    <td colspan="9" class="empty-state">
+                        <strong>No reports found</strong>
+                        Create a new report to get started.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    // SEARCH FUNCTIONALITY
+
+    const searchInput = document.getElementById('reportSearch');
+    const tableRows = document.querySelectorAll('#reportsTable tbody tr');
+
+    searchInput.addEventListener('input', function () {
+
+        const query = this.value.toLowerCase().trim();
+
+        tableRows.forEach(row => {
+
+            const isEmptyMessage = row.querySelector('.empty-state');
+
+            if (isEmptyMessage) return;
+
+            row.style.display =
+                row.textContent.toLowerCase().includes(query) ? '' : 'none';
+
+        });
+
+    });
+
+
+    // RESIZABLE COLUMNS
+
+    const table = document.getElementById('reportsTable');
+    const columns = table.querySelectorAll('colgroup col');
+    const headers = table.querySelectorAll('thead th');
+
+    headers.forEach((header, index) => {
+
+        const resizer = document.createElement('div');
+        resizer.classList.add('resizer');
+
+        header.appendChild(resizer);
+
+        let startX;
+        let startWidth;
+
+        resizer.addEventListener('mousedown', function (e) {
+
+            startX = e.pageX;
+            startWidth = columns[index].getBoundingClientRect().width;
+
+            resizer.classList.add('active');
+            document.body.classList.add('resizing');
+
+            document.addEventListener('mousemove', resize);
+            document.addEventListener('mouseup', stopResize);
+
+            e.preventDefault();
+
+        });
+
+        function resize(e) {
+
+            const newWidth = startWidth + (e.pageX - startX);
+
+            if (newWidth >= 70) {
+                columns[index].style.width = newWidth + 'px';
+            }
+
+        }
+
+        function stopResize() {
+
+            resizer.classList.remove('active');
+            document.body.classList.remove('resizing');
+
+            document.removeEventListener('mousemove', resize);
+            document.removeEventListener('mouseup', stopResize);
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

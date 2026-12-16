@@ -1,0 +1,80 @@
+
+package com.finalproject.document.management.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.sql.Date;
+import java.time.LocalDate;
+import java.util.List;
+
+@Getter
+@Setter
+@ToString
+@Entity
+@Table(name = "reports")
+@NoArgsConstructor
+@AllArgsConstructor
+public class Report {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "report_id")
+    private String reportId;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Column(name = "report_date")
+    private LocalDate reportDate;
+
+    private String subject;
+
+    @Column(name = "aircraft_registration")
+    private String aircraftRegistration;
+
+    @Column(name = "risk_level")
+    private Long riskLevel;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "report_authorities",
+            joinColumns = @JoinColumn(name = "report_id")
+    )
+    @Column(name = "authority_id")
+    @ToString.Exclude
+    private List<Long> authorityInformedList;
+    @Column(name = "investigation_id")
+    private Long investigationId;
+
+    @Column(name = "report_text")
+    private String reportText;
+
+    private String responsible;
+
+    @Column(name = "airport_of_occurrence")
+    private String airportOfOccurrence;
+
+    private String comment;
+    private String feedback;
+
+    @Column(name = "risk_root_cause")
+    private String riskRootCause;
+
+    @Column(name = "risk_root_cause_group")
+    private String riskRootCauseGroup;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "report_status")
+    private ReportStatus reportStatus;
+
+    @Column(name = "kind_of_report")
+    private String kindOfReport;
+
+    @Column(name = "event_group")
+    private String eventGroup;
+
+    @Column(name = "event_type")
+    private String eventType;
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Safety Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f6f7;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #004b58;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e5edef;
+            padding-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd6d9;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #004b58;
+            box-shadow: 0 0 3px rgba(0,75,88,0.3);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        select[multiple] {
+            min-height: 110px;
+        }
+
+        .section-title {
+            grid-column: span 2;
+            color: #336570;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5edef;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background: #004b58;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #336570;
+        }
+
+        .cancel-btn {
+            background: #e5edef;
+            color: #263238;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width, .section-title {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Safety Report</h2>
+
+    <form th:action="@{/reports/save}"
+          th:object="${report}"
+          method="post">
+
+        <div class="form-grid">
+
+            <div class="section-title">Report Information</div>
+
+            <div class="form-group">
+                <label>Report ID</label>
+                <input type="text" th:field="*{reportId}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Report Date</label>
+                <input type="date" th:field="*{reportDate}" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Subject</label>
+                <input type="text" th:field="*{subject}">
+            </div>
+
+            <div class="form-group">
+                <label>Aircraft Registration</label>
+                <input type="text" th:field="*{aircraftRegistration}">
+            </div>
+
+            <div class="form-group">
+                <label>Airport of Occurrence</label>
+                <input type="text" th:field="*{airportOfOccurrence}">
+            </div>
+
+            <div class="form-group">
+                <label>Kind of Report</label>
+                <input type="text" th:field="*{kindOfReport}">
+            </div>
+
+            <div class="form-group">
+                <label>Event Group</label>
+                <input type="text" th:field="*{eventGroup}">
+            </div>
+
+            <div class="form-group">
+                <label>Event Type</label>
+                <input type="text" th:field="*{eventType}">
+            </div>
+
+            <div class="form-group">
+                <label>Responsible</label>
+                <input type="text" th:field="*{responsible}">
+            </div>
+
+            <div class="section-title">Risk Assessment</div>
+
+            <div class="form-group">
+                <label>Risk Level</label>
+                <input type="number" th:field="*{riskLevel}" min="1" max="25">
+            </div>
+
+            <div class="form-group">
+                <label>Risk Root Cause</label>
+                <input type="text" th:field="*{riskRootCause}">
+            </div>
+
+            <div class="form-group">
+                <label>Risk Root Cause Group</label>
+                <input type="text" th:field="*{riskRootCauseGroup}">
+            </div>
+
+            <div class="form-group">
+                <label>Report Status</label>
+                <select th:field="*{reportStatus}">
+                    <option value="">-- Select status --</option>
+                    <option th:each="status : ${reportStatuses}"
+                            th:value="${status}"
+                            th:text="${status}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="section-title">Investigation and Authorities</div>
+
+            <div class="form-group">
+                <label>Investigation ID</label>
+                <input type="number" th:field="*{investigationId}">
+            </div>
+
+            <div class="form-group">
+                <label>Authorities Informed</label>
+                <select th:field="*{authorityInformedList}" multiple>
+                    <option th:each="authority : ${authorities}"
+                            th:value="${authority.id}"
+                            th:text="${authority.name}">
+                    </option>
+                </select>
+                <small>Hold Ctrl to select multiple authorities.</small>
+            </div>
+
+            <div class="section-title">Report Details</div>
+
+            <div class="form-group full-width">
+                <label>Report Text</label>
+                <textarea th:field="*{reportText}"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Comment</label>
+                <textarea th:field="*{comment}"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Feedback</label>
+                <textarea th:field="*{feedback}"></textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <a th:href="@{/reports}" class="cancel-btn">Cancel</a>
+            <button type="submit" class="save-btn">Save Report</button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

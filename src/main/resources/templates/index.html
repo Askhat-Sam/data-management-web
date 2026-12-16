@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Safety Management</title>
+</head>
+
+<body>
+
+<section th:fragment="pageContent">
+
+    <h2>Dashboard</h2>
+
+    <p>Welcome to Safety Management System.</p>
+
+    <div class="row g-3 mt-3">
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Reports</h5>
+                <h3>0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Investigations</h5>
+                <h3>0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Open Hazards</h5>
+                <h3>0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Open Tasks</h5>
+                <h3>0</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt-4 p-4">
+
+        <h4>Dashboard Note</h4>
+
+        <form th:action="@{/save-note}" method="post">
+
+            <div class="mb-3">
+                <label for="note" class="form-label">
+                    Enter text
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="note"
+                       name="note"
+                       placeholder="Enter your text..."
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save
+            </button>
+
+        </form>
+
+        <p class="text-success mt-3"
+           th:if="${message}"
+           th:text="${message}">
+        </p>
+
+    </div>
+
+</section>
+
+<th:block th:replace="~{layout/main :: layout(~{::pageContent})}"></th:block>
+
+</body>
+</html>

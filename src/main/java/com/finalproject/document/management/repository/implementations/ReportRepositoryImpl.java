@@ -1,0 +1,33 @@
+package com.finalproject.document.management.repository.implementations;
+
+import com.finalproject.document.management.model.Report;
+import com.finalproject.document.management.repository.interfaces.ReportRepository;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Repository
+@Transactional
+public class ReportRepositoryImpl implements ReportRepository {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @Override
+    public List<Report> findAll() {
+        return entityManager
+                .createQuery("SELECT r FROM Report r", Report.class)
+                .getResultList();
+    }
+
+    @Override
+    public Report save(Report report) {
+        entityManager.persist(report);
+        return report;
+    }
+}

@@ -1,0 +1,13 @@
+package com.finalproject.document.management.repository.interfaces;
+
+import com.finalproject.document.management.model.Report;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+@Repository
+public interface ReportRepository {
+
+    // Retrieve all reports, newest first
+    List<Report> findAll();
+    Report save(Report report);
+}

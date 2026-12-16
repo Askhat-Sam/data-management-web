@@ -12,10 +12,11 @@ import java.util.List;
 @Getter
 @Setter
 @ToString
-@Entity
-@Table(name = "reports")
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "reports")
+@PrimaryKeyJoinColumn(name = "id")
 public class Report {
 
     @Id

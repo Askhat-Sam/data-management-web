@@ -28,79 +28,75 @@
         }
 
         .topbar {
-            min-height: 64px;
+            min-height: 56px;
             background: var(--primary);
             color: white;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 0 32px;
+            padding: 0 24px;
         }
 
         .brand {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             letter-spacing: .5px;
         }
 
         .page {
-            max-width: 1100px;
-            margin: 32px auto;
-            padding: 0 24px;
+            width: 100%;
+            max-width: 1250px;
+            margin: 20px auto;
+            padding: 0 18px;
         }
 
         .page-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 22px;
+            margin-bottom: 14px;
         }
 
         h1 {
             margin: 0;
             color: var(--primary);
-            font-size: 27px;
+            font-size: 23px;
         }
 
         .subtitle {
             color: var(--muted);
-            margin-top: 7px;
-            font-size: 14px;
+            margin-top: 4px;
+            font-size: 13px;
         }
 
         .form-card {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 7px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
         }
 
         .form-toolbar {
-            padding: 16px 22px;
+            padding: 11px 16px;
             border-bottom: 1px solid var(--border);
             background: #edf3f4;
             color: var(--primary);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
         }
 
         .form-body {
-            padding: 24px 22px;
+            padding: 15px 17px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            column-gap: 16px;
+            row-gap: 11px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
             min-width: 0;
-            gap: 7px;
+            gap: 5px;
         }
 
         .full-width {
@@ -110,17 +106,17 @@
         .section-title {
             grid-column: 1 / -1;
             color: var(--primary);
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: .45px;
-            padding-bottom: 11px;
-            margin-top: 10px;
+            letter-spacing: .4px;
+            padding-bottom: 6px;
+            margin-top: 8px;
             border-bottom: 1px solid var(--border);
         }
 
         label {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text);
         }
@@ -129,14 +125,19 @@
         select,
         textarea {
             width: 100%;
-            padding: 11px 12px;
+            padding: 8px 10px;
             border: 1px solid var(--border);
-            border-radius: 5px;
+            border-radius: 4px;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text);
             background: white;
             outline: none;
+        }
+
+        input,
+        select {
+            height: 35px;
         }
 
         input:focus,
@@ -147,18 +148,23 @@
         }
 
         textarea {
-            min-height: 110px;
+            min-height: 75px;
             resize: vertical;
-            line-height: 1.5;
+            line-height: 1.4;
+        }
+
+        .action-textarea {
+            min-height: 85px;
         }
 
         select[multiple] {
-            min-height: 130px;
+            min-height: 95px;
+            height: auto;
         }
 
         .hint {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .required {
@@ -169,8 +175,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            padding: 17px 22px;
+            gap: 10px;
+            padding: 11px 17px;
             border-top: 1px solid var(--border);
             background: #fafcfc;
         }
@@ -178,12 +184,12 @@
         .button {
             display: inline-block;
             border: 0;
-            border-radius: 5px;
+            border-radius: 4px;
             background: var(--primary);
             color: white;
-            padding: 11px 18px;
+            padding: 9px 16px;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
         }
@@ -204,26 +210,21 @@
 
         @media (max-width: 700px) {
             .topbar {
-                padding: 0 18px;
+                padding: 0 15px;
             }
 
             .page {
-                margin: 22px auto;
+                margin: 15px auto;
                 padding: 0 12px;
             }
 
-            .page-heading {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
             .form-body {
-                padding: 18px;
+                padding: 13px;
             }
 
             .form-grid {
                 grid-template-columns: 1fr;
-                gap: 17px;
+                row-gap: 10px;
             }
 
             .full-width,
@@ -232,7 +233,7 @@
             }
 
             .form-actions {
-                padding: 15px 18px;
+                padding: 11px 13px;
             }
         }
     </style>
@@ -247,12 +248,8 @@
 <main class="page">
 
     <div class="page-heading">
-        <div>
-            <h1>New Report</h1>
-            <div class="subtitle">
-                Enter the details of the safety report
-            </div>
-        </div>
+        <h1>New Report</h1>
+        <div class="subtitle">Enter the details of the safety report</div>
     </div>
 
     <form th:action="@{/reports/save}"
@@ -271,105 +268,74 @@
 
                     <!-- REPORT INFORMATION -->
 
-                    <div class="section-title">
-                        Report Information
-                    </div>
+                    <div class="section-title">Report Information</div>
 
                     <div class="form-group">
                         <label for="reportId">Report ID <span class="required">*</span></label>
-                        <input type="text"
-                               id="reportId"
-                               th:field="*{reportId}"
-                               required>
+                        <input type="text" id="reportId" th:field="*{reportId}" required>
                     </div>
 
                     <div class="form-group">
                         <label for="reportDate">Report Date <span class="required">*</span></label>
-                        <input type="date"
-                               id="reportDate"
-                               th:field="*{reportDate}"
-                               required>
+                        <input type="date" id="reportDate" th:field="*{reportDate}" required>
                     </div>
 
                     <div class="form-group full-width">
                         <label for="subject">Subject</label>
-                        <input type="text"
-                               id="subject"
-                               th:field="*{subject}"
+                        <input type="text" id="subject" th:field="*{subject}"
                                placeholder="Enter report subject">
                     </div>
 
                     <div class="form-group">
                         <label for="aircraftRegistration">Aircraft Registration</label>
-                        <input type="text"
-                               id="aircraftRegistration"
-                               th:field="*{aircraftRegistration}"
-                               placeholder="e.g. EI-ABC">
+                        <input type="text" id="aircraftRegistration"
+                               th:field="*{aircraftRegistration}" placeholder="e.g. EI-ABC">
                     </div>
 
                     <div class="form-group">
                         <label for="airportOfOccurrence">Airport of Occurrence</label>
-                        <input type="text"
-                               id="airportOfOccurrence"
-                               th:field="*{airportOfOccurrence}"
-                               placeholder="e.g. ALA">
+                        <input type="text" id="airportOfOccurrence"
+                               th:field="*{airportOfOccurrence}" placeholder="e.g. ALA">
                     </div>
 
                     <div class="form-group">
                         <label for="kindOfReport">Kind of Report</label>
-                        <input type="text"
-                               id="kindOfReport"
-                               th:field="*{kindOfReport}">
+                        <input type="text" id="kindOfReport" th:field="*{kindOfReport}">
                     </div>
 
                     <div class="form-group">
                         <label for="eventGroup">Event Group</label>
-                        <input type="text"
-                               id="eventGroup"
-                               th:field="*{eventGroup}">
+                        <input type="text" id="eventGroup" th:field="*{eventGroup}">
                     </div>
 
                     <div class="form-group">
                         <label for="eventType">Event Type</label>
-                        <input type="text"
-                               id="eventType"
-                               th:field="*{eventType}">
+                        <input type="text" id="eventType" th:field="*{eventType}">
                     </div>
 
                     <div class="form-group">
                         <label for="responsible">Responsible</label>
-                        <input type="text"
-                               id="responsible"
-                               th:field="*{responsible}">
+                        <input type="text" id="responsible" th:field="*{responsible}">
                     </div>
-
 
                     <!-- RISK ASSESSMENT -->
 
-                    <div class="section-title">
-                        Risk Assessment
-                    </div>
+                    <div class="section-title">Risk Assessment</div>
 
                     <div class="form-group">
                         <label for="riskLevel">Risk Level</label>
-                        <input type="number"
-                               id="riskLevel"
-                               th:field="*{riskLevel}"
-                               min="1"
-                               max="25">
+                        <input type="number" id="riskLevel" th:field="*{riskLevel}"
+                               min="1" max="25">
                     </div>
 
                     <div class="form-group">
                         <label for="riskRootCause">Risk Root Cause</label>
-                        <input type="text"
-                               id="riskRootCause"
-                               th:field="*{riskRootCause}">
+                        <input type="text" id="riskRootCause" th:field="*{riskRootCause}">
                     </div>
 
                     <div class="form-group">
                         <label for="riskRootCauseGroup">Risk Root Cause Group</label>
-                        <input type="text"
-                               id="riskRootCauseGroup"
+                        <input type="text" id="riskRootCauseGroup"
                                th:field="*{riskRootCauseGroup}">
                     </div>
 
@@ -384,25 +350,57 @@
                         </select>
                     </div>
 
+                    <!-- SAG ME AND ACTIONS -->
 
-                    <!-- INVESTIGATION AND AUTHORITIES -->
+                    <div class="section-title">SAG ME and Corrective / Preventive Actions</div>
 
-                    <div class="section-title">
-                        Investigation and Authorities
+                    <div class="form-group">
+                        <label for="sagStatus">SAG ME Status</label>
+                        <select id="sagStatus" th:field="*{sagStatus}">
+                            <option value="">-- Select SAG ME status --</option>
+                            <option th:each="status : ${sagStatuses}"
+                                    th:value="${status.name()}"
+                                    th:text="${status.description}">
+                            </option>
+                        </select>
                     </div>
 
                     <div class="form-group">
+                        <label for="rootCause">Root Cause</label>
+                        <textarea id="rootCause" th:field="*{rootCause}"
+                                  placeholder="Enter root cause..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correctiveActions">Corrective Actions</label>
+                        <textarea id="correctiveActions"
+                                  class="action-textarea"
+                                  th:field="*{correctiveActions}"
+                                  placeholder="Enter corrective actions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preventiveActions">Preventive Actions</label>
+                        <textarea id="preventiveActions"
+                                  class="action-textarea"
+                                  th:field="*{preventiveActions}"
+                                  placeholder="Enter preventive actions..."></textarea>
+                    </div>
+
+                    <!-- INVESTIGATION AND AUTHORITIES -->
+
+                    <div class="section-title">Investigation and Authorities</div>
+
+                    <div class="form-group">
                         <label for="investigationId">Investigation ID</label>
-                        <input type="number"
-                               id="investigationId"
+                        <input type="number" id="investigationId"
                                th:field="*{investigationId}">
                     </div>
 
                     <div class="form-group">
                         <label for="authorityInformedList">Authorities Informed</label>
                         <select id="authorityInformedList"
-                                th:field="*{authorityInformedList}"
-                                multiple>
+                                th:field="*{authorityInformedList}" multiple>
                             <option th:each="authority : ${authorities}"
                                     th:value="${authority.id}"
                                     th:text="${authority.name}">
@@ -413,31 +411,25 @@
                         </small>
                     </div>
 
-
                     <!-- REPORT DETAILS -->
 
-                    <div class="section-title">
-                        Report Details
-                    </div>
+                    <div class="section-title">Report Details</div>
 
                     <div class="form-group full-width">
                         <label for="reportText">Report Text</label>
-                        <textarea id="reportText"
-                                  th:field="*{reportText}"
+                        <textarea id="reportText" th:field="*{reportText}"
                                   placeholder="Enter report details..."></textarea>
                     </div>
 
                     <div class="form-group full-width">
                         <label for="comment">Comment</label>
-                        <textarea id="comment"
-                                  th:field="*{comment}"
+                        <textarea id="comment" th:field="*{comment}"
                                   placeholder="Enter comments..."></textarea>
                     </div>
 
                     <div class="form-group full-width">
                         <label for="feedback">Feedback</label>
-                        <textarea id="feedback"
-                                  th:field="*{feedback}"
+                        <textarea id="feedback" th:field="*{feedback}"
                                   placeholder="Enter feedback..."></textarea>
                     </div>
 
@@ -447,8 +439,7 @@
 
             <div class="form-actions">
 
-                <a class="button button-secondary"
-                   th:href="@{/reports}">
+                <a class="button button-secondary" th:href="@{/reports}">
                     Cancel
                 </a>
 

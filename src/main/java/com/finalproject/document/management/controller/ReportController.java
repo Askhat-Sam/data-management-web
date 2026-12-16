@@ -2,6 +2,7 @@ package com.finalproject.document.management.controller;
 
 import com.finalproject.document.management.model.Report;
 import com.finalproject.document.management.model.ReportStatus;
+import com.finalproject.document.management.model.SagStatus;
 import com.finalproject.document.management.repository.AuthorityRepository;
 import com.finalproject.document.management.repository.interfaces.ReportRepository;
 import org.springframework.stereotype.Controller;
@@ -21,14 +22,12 @@ public class ReportController {
     }
 
     @GetMapping("/new")
-    public String showForm(Model model) {
+    public String newReport(Model model) {
 
         model.addAttribute("report", new Report());
-        model.addAttribute("reportStatuses",
-                ReportStatus.values());
-
-        model.addAttribute("authorities",
-                authorityRepository.findAll());
+        model.addAttribute("reportStatuses", ReportStatus.values());
+        model.addAttribute("sagStatuses", SagStatus.values());
+        model.addAttribute("authorities", authorityRepository.findAll());
 
         return "report-form";
     }

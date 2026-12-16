@@ -1,4 +1,3 @@
-
 package com.finalproject.document.management.model;
 
 import jakarta.persistence.*;
@@ -69,7 +68,6 @@ public class Report {
     @Enumerated(EnumType.STRING)
     @Column(name = "report_status")
     private ReportStatus reportStatus;
-
     @Column(name = "kind_of_report")
     private String kindOfReport;
 
@@ -78,4 +76,22 @@ public class Report {
 
     @Column(name = "event_type")
     private String eventType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "sag_status")
+    private SagStatus sagStatus;
+
+    @Column(name = "root_cause")
+    private String rootCause;
+
+    @Column(name = "corrective_actions")
+    private String correctiveActions;
+
+    @Column(name = "preventive_actions")
+    private String preventiveActions;
+
+    //    @Column(name = "relevant_HE_list")
+//    private List<Long> relevantHEList;
+//    @Column(name = "relevant_SPI_list")
+//    private List<Long> relevantSPIList;
 }

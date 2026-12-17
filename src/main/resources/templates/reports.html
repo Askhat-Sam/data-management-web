@@ -7,12 +7,32 @@
 
     <style>
     :root {
-        --primary: #004b58;
-        --primary-light: #336570;
-        --background: #f4f7f8;
-        --border: #dce4e7;
-        --text: #243238;
-        --muted: #6b7b82;
+        /* Primary colors */
+        --primary: #344C64;
+        --primary-light: #627D98;
+
+        /* Sidebar */
+        --sidebar-bg: #E5EDF0;
+        --sidebar-hover: #D3E0E7;
+        --sidebar-active: #B7C9D6;
+
+        /* Backgrounds */
+        --background: #F5F2E9;
+        --surface: #FFFFFF;
+
+        /* Table */
+        --table-header: #344C64;
+        --table-header-border: #627D98;
+        --table-hover: #E5EDF0;
+
+        /* Accents */
+        --accent: #627D98;
+        --accent-light: #B7C9D6;
+
+        /* Text */
+        --text: #303A43;
+        --text-muted: #71808C;
+        --border: #D5DEE3;
     }
 
     * {
@@ -134,369 +154,625 @@
         letter-spacing: .5px;
     }
 
-    /* Fixed page area */
 
+/* PAGE LAYOUT */
+
+/* MAIN CONTENT */
+
+.page {
+    position: fixed;
+    top: 0;
+    left: 64px;
+    right: 0;
+    bottom: 0;
+
+    width: auto;
+    max-width: none;
+    min-width: 0;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    background: #ffffff;
+
+    /* No transition or movement when sidebar expands */
+    transition: none;
+}
+
+.page-heading {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 10px;
+}
+
+.page-heading h3 {
+    margin: 0;
+    color: #202b33;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.subtitle {
+    margin-top: 3px;
+    color: #7b8790;
+    font-size: 12px;
+}
+
+/* TABLE CONTAINER */
+
+.table-card {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e1e5e9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* TOOLBAR */
+
+.table-toolbar {
+    flex-shrink: 0;
+    min-height: 43px;
+    padding: 5px 10px;
+    border-bottom: 1px solid #e1e5e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #ffffff;
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.search-box,
+.column-select {
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid #d9dee3;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263238;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.search-box {
+    width: 220px;
+}
+
+.column-select {
+    width: 185px;
+    cursor: pointer;
+}
+
+.search-box:focus,
+.column-select:focus {
+    border-color: #8aabb0;
+}
+
+.toolbar-button {
+    height: 30px;
+    min-width: 60px;
+    padding: 0 11px;
+    border: 1px solid #d9dee3;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #34434a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.toolbar-button:hover {
+    background: #f2f5f6;
+}
+
+.add-report-button {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 13px;
+    border-radius: 4px;
+    background: #16865d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.add-report-button:hover {
+    background: #11734f;
+}
+
+/* TABLE SCROLL AREA */
+
+.table-wrapper {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: auto;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    white-space: nowrap;
+    font-family: Arial, Helvetica, sans-serif;
+
+     font-size: 13px;
+}
+
+thead th {
+    background: var(--table-header);
+    color: #FFFFFF;
+    border-color: var(--table-header-border);
+    height: 35px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+tbody tr:hover {
+    background: var(--table-hover);
+}
+
+/* COLUMN HEADERS */
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 36px;
+    padding: 0 10px;
+    background: #f8f9fa;
+    color: #303b42;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #dfe3e7;
+    border-right: 1px solid #e8ebed;
+    user-select: none;
+}
+
+/* DATA CELLS */
+
+td {
+    height: 36px;
+    padding: 0 10px;
+    color: #263238;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    border-bottom: 1px solid #e8ebed;
+    border-right: 1px solid #edf0f2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+tbody tr {
+    background: #ffffff;
+}
+
+tbody tr:hover {
+    background: #f1f6f7;
+}
+
+.subject-cell {
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: #edf3f4;
+    color: #345c63;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* EDIT BUTTON */
+
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 25px;
+    min-width: 48px;
+    padding: 0 9px;
+    background: #f1f5f6;
+    color: #315b63;
+    border: 1px solid #dce5e7;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.edit-button:hover {
+    background: #e3edef;
+}
+
+/* RESIZABLE COLUMNS */
+
+th .resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+    z-index: 6;
+}
+
+th .resizer:hover,
+th .resizer.active {
+    background: #9bb7bc;
+}
+
+body.resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    color: #7b8790;
+    font-size: 13px;
+}
+
+.empty-state strong {
+    display: block;
+    color: #34434a;
+    margin-bottom: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
     .page {
-        position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        padding: 5px 15px 15px;
-
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
+        padding: 10px;
     }
-
-    /* Fixed page heading */
 
     .page-heading {
-        flex-shrink: 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0px;
-        margin-bottom: 10px;
-    }
-
-    h1 {
-        margin: 0;
-        color: var(--primary);
-        font-size: 27px;
-    }
-
-    .subtitle {
-        color: var(--muted);
-        margin-top: 7px;
-        font-size: 14px;
-    }
-
-    .button {
-        display: inline-block;
-        border: 0;
-        border-radius: 5px;
-        background: var(--primary);
-        color: white;
-        padding: 11px 17px;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .button:hover {
-        background: var(--primary-light);
-    }
-
-    /* Search column dropdown */
-
-    .column-select {
-        width: 200px;
-        height: 37px;
-        padding: 0 12px;
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        background-color: #ffffff;
-        color: var(--text);
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        outline: none;
-        cursor: pointer;
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .column-select:hover {
-        border-color: var(--primary-light);
-    }
-
-    .column-select:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px rgba(0, 75, 88, 0.12);
-    }
-
-    /* Search and Clear buttons */
-
-    .toolbar-button {
-        height: 37px;
-        min-width: 75px;
-        padding: 0 16px;
-        border: 1px solid var(--primary);
-        border-radius: 5px;
-        background: var(--primary);
-        color: #ffffff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s, border-color 0.2s;
-    }
-
-    .toolbar-button:hover {
-        background: var(--primary-light);
-        border-color: var(--primary-light);
-    }
-
-    .toolbar-button:active {
-        transform: translateY(1px);
-    }
-
-    /* Search controls alignment */
-
-    .search-controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    /* Table container */
-
-    .table-card {
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-        display: flex;
+        align-items: flex-start;
         flex-direction: column;
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        overflow: hidden;
     }
-
-    /* Fixed toolbar */
 
     .table-toolbar {
-        flex-shrink: 0;
-        padding: 12px 15px;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+        align-items: stretch;
+        flex-direction: column;
     }
 
-    .report-count {
-        color: var(--muted);
-        font-size: 13px;
+    .search-controls {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .search-box {
-        width: 260px;
-        max-width: 100%;
-        padding: 9px 11px;
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        font-size: 14px;
-        outline: none;
-    }
-
-    .search-box:focus {
-        border-color: var(--primary-light);
-    }
-
-    /* Scrollable table area */
-
-    .table-wrapper {
-        flex: 1;
-        min-height: 0;
+    .search-box,
+    .column-select,
+    .toolbar-button {
         width: 100%;
-        overflow: auto;
     }
+}
 
-    table {
-        width: 100%;
-        min-width: 1100px;
-        border-collapse: separate;
-        border-spacing: 0;
-        table-layout: fixed;
-        white-space: nowrap;
-    }
 
-    thead {
-        background: #edf3f4;
-        color: var(--primary);
-    }
+/* =================================
+   SIDEBAR
+================================= */
 
-    /* Fixed column headers */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 64px;
 
-    th {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: #edf3f4;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: .45px;
-        font-weight: 700;
-        user-select: none;
-    }
+    display: flex;
+    flex-direction: column;
 
-    th, td {
-        padding: 13px 15px;
-        text-align: left;
-        border-bottom: 1px solid #e8edef;
-        font-size: 14px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
 
-    tbody tr:hover {
-        background: #dcebed;
-    }
+    z-index: 1000;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-    .subject-cell {
-        max-width: 320px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+    transition: width 0.2s ease;
+}
 
-    .status {
-        display: inline-block;
-        padding: 5px 9px;
-        border-radius: 12px;
-        background: #edf3f4;
-        color: var(--primary);
-        font-size: 12px;
-    }
+.sidebar:hover,
+.sidebar:focus-within {
+    width: 225px;
+}
 
-    .empty-state {
-        padding: 42px 20px;
-        text-align: center;
-        color: var(--muted);
-    }
+/* BRAND */
 
-    .empty-state strong {
-        display: block;
-        color: var(--text);
-        margin-bottom: 8px;
-    }
+.sidebar-brand {
+    height: 60px;
+    min-height: 60px;
 
-    /* Column resizing */
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-    th .resizer {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 7px;
-        height: 100%;
-        cursor: col-resize;
-        user-select: none;
-        z-index: 6;
-    }
+    padding: 0 17px;
+    border-bottom: 1px solid #e8ebed;
 
-    th .resizer:hover,
-    th .resizer.active {
-        background: var(--primary-light);
-    }
+    white-space: nowrap;
+}
 
-    body.resizing {
-        cursor: col-resize;
-        user-select: none;
-    }
+.brand-logo {
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
 
-    /* Mobile layout */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    @media (max-width: 700px) {
-        .topbar {
-            padding: 0 18px;
-        }
+    background: #e5f2ef;
+    color: #16865d;
+    border-radius: 5px;
 
-        .page {
-            padding: 15px 10px;
-        }
+    font-size: 17px;
+    font-weight: 700;
+}
 
-        .page-heading {
-            align-items: flex-start;
-            flex-direction: column;
-        }
+.brand-title {
+    color: #263238;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
 
-        .table-toolbar {
-            align-items: stretch;
-            flex-direction: column;
-        }
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease;
+}
 
-        .search-box {
-            width: 100%;
-        }
-    }
+.sidebar:hover .brand-title,
+.sidebar:focus-within .brand-title {
+    opacity: 1;
+    visibility: visible;
+}
 
-     /* ADD REPORT BUTTON */
+/* NAVIGATION */
 
-        .add-report-button {
-            height: 35px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 14px;
-            border-radius: 4px;
-            background: #25ad65;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            white-space: nowrap;
-        }
+.sidebar-nav {
+    padding: 8px;
+}
 
-        .add-report-button:hover {
-            background: #1c9455;
-        }
+.sidebar-section {
+    padding: 5px 0;
+    border-bottom: 1px solid #e8ebed;
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+/* MENU LINKS */
+
+.sidebar-link {
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 11px;
+    margin: 1px 0;
+
+    border-radius: 4px;
+
+     color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background .15s ease, color .15s ease;
+}
+
+.sidebar-link:hover {
+     background: var(--sidebar-hover);
+    color: #004b58;
+}
+
+.sidebar-link.active {
+    background: var(--sidebar-active);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ICONS */
+
+.nav-icon {
+    width: 20px;
+    min-width: 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    color: #718087;
+}
+
+.sidebar-link:hover .nav-icon,
+.sidebar-link.active .nav-icon {
+    color: #004b58;
+}
+
+/* TEXT LABELS */
+
+.nav-label {
+    font-size: 12px;
+    font-weight: 500;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .15s ease;
+}
+
+.sidebar:hover .nav-label,
+.sidebar:focus-within .nav-label {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Selected table row */
+tbody tr.selected {
+    background: #B7C9D6 !important;
+    color: #263D52;
+    box-shadow: inset 4px 0 0 #344C64;
+}
+
+/* Keep selected row visible on hover */
+tbody tr.selected:hover {
+    background: #A8BECE !important;
+}
+
+tbody td {
+    height: 35px;
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-    <nav class="main-nav">
+<aside class="sidebar">
 
-        <details class="nav-dropdown">
-            <summary>Safety <span class="arrow">▼</span></summary>
-            <div class="dropdown-menu">
-                <a th:href="@{/reports}">Safety Reports</a>
-                <a th:href="@{/hazards}">Hazard Register</a>
-                <a th:href="@{/investigations}">Investigations</a>
-            </div>
-        </details>
+    <div class="sidebar-brand">
+        <div class="brand-logo">UI</div>
+        <span class="brand-title">Username</span>
+    </div>
 
-        <details class="nav-dropdown">
-            <summary>Follow-up <span class="arrow">▼</span></summary>
-            <div class="dropdown-menu">
-                <a th:href="@{/recommendations}">Recommendations</a>
-                <a th:href="@{/corrective-actions}">Corrective Actions</a>
-                <a th:href="@{/safety-notices}">Safety Notices</a>
-            </div>
-        </details>
+    <nav class="sidebar-nav">
 
-        <details class="nav-dropdown">
-            <summary>Analysis <span class="arrow">▼</span></summary>
-            <div class="dropdown-menu">
-                <a th:href="@{/reports}">Reports Overview</a>
-                <a th:href="@{/investigations}">Occurrence Analysis</a>
-            </div>
-        </details>
+        <!-- SAFETY -->
+        <div class="sidebar-section">
+            <a th:href="@{/reports}" class="sidebar-link"
+               title="Safety Reports">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Safety Reports</span>
+            </a>
 
-        <details class="nav-dropdown">
-            <summary>Risk Management <span class="arrow">▼</span></summary>
-            <div class="dropdown-menu">
-                <a th:href="@{/hazards}">Hazard Register</a>
-                <a th:href="@{/risk-assessment}">Risk Assessment</a>
-                <a th:href="@{/bowtie}">Bowtie Assessment</a>
-            </div>
-        </details>
+            <a th:href="@{/hazards}" class="sidebar-link"
+               title="Hazard Register">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Hazard Register</span>
+            </a>
+
+            <a th:href="@{/investigations}" class="sidebar-link"
+               title="Investigations">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Investigations</span>
+            </a>
+        </div>
+
+        <!-- FOLLOW-UP -->
+        <div class="sidebar-section">
+            <a th:href="@{/recommendations}" class="sidebar-link"
+               title="Recommendations">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Recommendations</span>
+            </a>
+
+            <a th:href="@{/corrective-actions}" class="sidebar-link"
+               title="Corrective Actions">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Corrective Actions</span>
+            </a>
+
+            <a th:href="@{/safety-notices}" class="sidebar-link"
+               title="Safety Notices">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Safety Notices</span>
+            </a>
+        </div>
+
+        <!-- ANALYSIS -->
+        <div class="sidebar-section">
+            <a th:href="@{/reports}" class="sidebar-link"
+               title="Reports Overview">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Reports Overview</span>
+            </a>
+
+            <a th:href="@{/investigations}" class="sidebar-link"
+               title="Occurrence Analysis">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Occurrence Analysis</span>
+            </a>
+        </div>
+
+        <!-- RISK MANAGEMENT -->
+        <div class="sidebar-section">
+            <a th:href="@{/risk-assessment}" class="sidebar-link"
+               title="Risk Assessment">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Risk Assessment</span>
+            </a>
+
+            <a th:href="@{/bowtie}" class="sidebar-link"
+               title="Bowtie Assessment">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Bowtie Assessment</span>
+            </a>
+        </div>
 
     </nav>
-</header>
+
+</aside>
+
+
+
 
 <main class="page">
 
     <div class="page-heading">
         <div>
             <h3>Reports</h3>
-<!--            <div class="subtitle">-->
-<!--                Overview of reports recorded in the database-->
-<!--            </div>-->
+            <div class="subtitle">
+                Overview of reports recorded in the database
+            </div>
         </div>
     </div>
 
@@ -549,19 +825,22 @@
                 <!-- Initial column widths -->
 
                 <colgroup>
-                    <col style="width: 110px">
+                    <col style="width: 50px">
+                    <col style="width: 85px">
+                    <col style="width: 90px">
+                    <col style="width: 280px">
+                    <col style="width: 115px">
+                    <col style="width: 100px">
+                    <col style="width: 100px">
+                    <col style="width: 150px">
+                    <col style="width: 165px">
                     <col style="width: 130px">
-                    <col style="width: 300px">
-                    <col style="width: 120px">
-                    <col style="width: 110px">
-                    <col style="width: 110px">
-                    <col style="width: 160px">
-                    <col style="width: 160px">
-                    <col style="width: 130px">
+                    <col style="width: 75px">
                 </colgroup>
 
                 <thead>
                 <tr>
+                    <th>ID</th>
                     <th>Report ID</th>
                     <th>Date</th>
                     <th>Subject</th>
@@ -571,12 +850,17 @@
                     <th>Report Type</th>
                     <th>SAG ME status</th>
                     <th>Status</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
 
                 <tbody>
 
                 <tr th:each="report : ${reports}">
+
+                    <td th:text="${report.id}">
+                        1
+                    </td>
 
                     <td th:text="${report.reportId}">
                         16425
@@ -619,10 +903,17 @@
                         </span>
                     </td>
 
+                    <td>
+                        <a th:href="@{/reports/edit/{id}(id=${report.id})}"
+                           class="edit-button">
+                            Edit
+                        </a>
+                    </td>
+
                 </tr>
 
                 <tr th:if="${reports == null or #lists.isEmpty(reports)}">
-                    <td colspan="9" class="empty-state">
+                    <td colspan="10" class="empty-state">
                         <strong>No reports found</strong>
                         Create a new report to get started.
                     </td>
@@ -744,30 +1035,6 @@
 
     });
 
-</script>
-<script>
-    const dropdowns = document.querySelectorAll('.nav-dropdown');
-
-    dropdowns.forEach(dropdown => {
-        dropdown.addEventListener('toggle', function () {
-            if (this.open) {
-                dropdowns.forEach(otherDropdown => {
-                    if (otherDropdown !== this) {
-                        otherDropdown.open = false;
-                    }
-                });
-            }
-        });
-    });
-
-    // Close menus when clicking outside the navigation
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('.main-nav')) {
-            dropdowns.forEach(dropdown => {
-                dropdown.open = false;
-            });
-        }
-    });
 </script>
 
 

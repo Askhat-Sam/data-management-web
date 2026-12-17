@@ -10,4 +10,8 @@ public interface ReportRepository {
     // Retrieve all reports, newest first
     List<Report> findAll();
     Report save(Report report);
+
+    Report update(Report report);
+
+    Report findById(Long id);
 }

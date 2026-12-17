@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="topbar" th:fragment="header">
+    <nav class="main-nav">
+
+        <details class="nav-dropdown">
+            <summary>Safety <span class="arrow">▼</span></summary>
+            <div class="dropdown-menu">
+                <a th:href="@{/reports}">Safety Reports</a>
+                <a th:href="@{/hazards}">Hazard Register</a>
+                <a th:href="@{/investigations}">Investigations</a>
+            </div>
+        </details>
+
+        <details class="nav-dropdown">
+            <summary>Follow-up <span class="arrow">▼</span></summary>
+            <div class="dropdown-menu">
+                <a th:href="@{/recommendations}">Recommendations</a>
+                <a th:href="@{/corrective-actions}">Corrective Actions</a>
+                <a th:href="@{/safety-notices}">Safety Notices</a>
+            </div>
+        </details>
+
+        <details class="nav-dropdown">
+            <summary>Analysis <span class="arrow">▼</span></summary>
+            <div class="dropdown-menu">
+                <a th:href="@{/reports}">Reports Overview</a>
+                <a th:href="@{/investigations}">Occurrence Analysis</a>
+            </div>
+        </details>
+
+        <details class="nav-dropdown">
+            <summary>Risk Management <span class="arrow">▼</span></summary>
+            <div class="dropdown-menu">
+                <a th:href="@{/hazards}">Hazard Register</a>
+                <a th:href="@{/risk-assessment}">Risk Assessment</a>
+                <a th:href="@{/bowtie}">Bowtie Assessment</a>
+            </div>
+        </details>
+
+    </nav>
+</header>
+
+</body>
+</html>

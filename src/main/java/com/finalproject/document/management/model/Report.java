@@ -6,6 +6,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -44,7 +45,7 @@ public class Report {
     )
     @Column(name = "authority_id")
     @ToString.Exclude
-    private List<Long> authorityInformedList;
+    private List<Long> authorityInformedList = new ArrayList<>();
     @Column(name = "investigation_id")
     private Long investigationId;
 

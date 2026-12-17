@@ -21,13 +21,39 @@ public class ReportRepositoryImpl implements ReportRepository {
     @Override
     public List<Report> findAll() {
         return entityManager
-                .createQuery("SELECT r FROM Report r", Report.class)
+                .createQuery(
+                        "SELECT r FROM Report r ORDER BY r.id ASC",
+                        Report.class
+                )
                 .getResultList();
     }
 
     @Override
     public Report save(Report report) {
         entityManager.persist(report);
+        return report;
+    }
+
+    @Override
+    @Transactional
+    public Report update(Report report) {
+        if (report.getId() == null) {
+            throw new IllegalArgumentException("Cannot update Report: ID is null");
+        }
+
+        return entityManager.merge(report);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Report findById(Long id) {
+
+        Report report = entityManager.find(Report.class, id);
+
+        if (report != null) {
+            report.getAuthorityInformedList().size();
+        }
+
         return report;
     }
 }

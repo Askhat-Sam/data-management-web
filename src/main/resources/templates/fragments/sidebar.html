@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside class="sidebar" th:fragment="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-logo">UI</div>
+        <span class="brand-title">Username</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <div class="sidebar-section">
+            <a th:href="@{/reports}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Safety Reports</span>
+            </a>
+
+            <a th:href="@{/hazards}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Hazard Register</span>
+            </a>
+
+            <a th:href="@{/investigations}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Investigations</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <a th:href="@{/recommendations}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Recommendations</span>
+            </a>
+
+            <a th:href="@{/corrective-actions}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Corrective Actions</span>
+            </a>
+
+            <a th:href="@{/safety-notices}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Safety Notices</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <a th:href="@{/risk-assessment}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Risk Assessment</span>
+            </a>
+
+            <a th:href="@{/bowtie}" class="sidebar-link">
+                <span class="nav-icon">■</span>
+                <span class="nav-label">Bowtie Assessment</span>
+            </a>
+        </div>
+
+    </nav>
+</aside>
+
+</body>
+</html>

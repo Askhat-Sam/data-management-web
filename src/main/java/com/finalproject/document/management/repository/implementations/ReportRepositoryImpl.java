@@ -20,13 +20,12 @@ public class ReportRepositoryImpl implements ReportRepository {
 
     @Override
     public List<Report> findAll() {
-        return entityManager
-                .createQuery("""
-                SELECT DISTINCT r
-                FROM Report r
-                LEFT JOIN FETCH r.authorityInformedList
-                ORDER BY r.id ASC
-                """, Report.class)
+        return entityManager.createQuery("""
+            SELECT DISTINCT r
+            FROM Report r
+            LEFT JOIN FETCH r.authorityNotifications
+            ORDER BY r.id ASC
+            """, Report.class)
                 .getResultList();
     }
 
@@ -53,7 +52,7 @@ public class ReportRepositoryImpl implements ReportRepository {
         Report report = entityManager.find(Report.class, id);
 
         if (report != null) {
-            report.getAuthorityInformedList().size();
+            report.getAuthorityNotifications().size();
         }
 
         return report;

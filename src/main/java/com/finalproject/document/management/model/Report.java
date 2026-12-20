@@ -37,14 +37,10 @@ public class Report {
     @Column(name = "risk_level")
     private Long riskLevel;
 
-    @ElementCollection
-    @CollectionTable(
-            name = "report_authorities",
-            joinColumns = @JoinColumn(name = "report_id")
-    )
-    @Column(name = "authority_id")
+    @OneToMany(mappedBy = "report", fetch = FetchType.LAZY)
     @ToString.Exclude
-    private List<Long> authorityInformedList = new ArrayList<>();
+    private List<AuthorityNotification> authorityNotifications = new ArrayList<>();
+
     @Column(name = "investigation_id")
     private Long investigationId;
 
@@ -90,8 +86,10 @@ public class Report {
     @Column(name = "preventive_actions")
     private String preventiveActions;
 
-    //    @Column(name = "relevant_HE_list")
-//    private List<Long> relevantHEList;
-//    @Column(name = "relevant_SPI_list")
-//    private List<Long> relevantSPIList;
+    @Transient
+    private String authorityNames;
+
+    @OneToMany(mappedBy = "report", fetch = FetchType.LAZY)
+    @ToString.Exclude
+    private List<SagMeetingReview> sagMeetingReviews = new ArrayList<>();
 }

@@ -21,7 +21,7 @@ public class InvestigationRepositoryImpl implements InvestigationRepository {
                 SELECT DISTINCT i
                 FROM Investigation i
                 JOIN FETCH i.report r
-                LEFT JOIN FETCH r.authorityInformedList
+                LEFT JOIN FETCH r.authorityNotifications
                 ORDER BY i.id ASC
                 """, Investigation.class)
                 .getResultList();

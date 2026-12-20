@@ -53,6 +53,12 @@
                 data-tab="follow-up">
           Follow-up
         </button>
+
+        <button type="button"
+                class="tab-button"
+                data-tab="follow-up">
+          SAG ME review history
+        </button>
       </div>
 
       <!-- TAB 1: REPORT DETAILS -->
@@ -75,6 +81,11 @@
           <div class="form-group">
             <label>Report Date</label>
             <input type="date" th:field="*{reportDate}">
+          </div>
+
+          <div class="form-group">
+            <label>Report Status</label>
+            <input type="text" th:field="*{reportStatus}">
           </div>
 
           <div class="form-group full-width">
@@ -113,6 +124,17 @@
           </div>
 
           <div class="form-group full-width">
+            <label>SAG ME Status</label>
+            <select th:field="*{sagStatus}">
+              <option value="">-- Select SAG ME status --</option>
+              <option th:each="status : ${sagStatuses}"
+                      th:value="${status.name()}"
+                      th:text="${status.description}">
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
             <label>Report Description</label>
             <textarea th:field="*{reportText}"></textarea>
           </div>
@@ -147,10 +169,7 @@
             <input type="text" th:field="*{riskRootCauseGroup}">
           </div>
 
-          <div class="form-group">
-            <label>Report Status</label>
-            <input type="text" th:field="*{reportStatus}">
-          </div>
+
 
         </div>
       </div>
@@ -158,27 +177,83 @@
       <!-- TAB 3: AUTHORITY NOTIFICATION -->
       <div id="authority-notification" class="tab-content">
 
-        <h4 class="section-title">Investigation and Authority Notification</h4>
+        <div class="section-heading">
+          <h4 class="section-title">Authority Notifications</h4>
 
-        <div class="form-grid">
-
-          <div class="form-group">
-            <label>Investigation ID</label>
-            <input type="text" th:field="*{investigationId}">
-          </div>
-
-          <div class="form-group full-width">
-            <label>Authorities Informed</label>
-            <select th:field="*{authorityInformedList}" multiple>
-              <option th:each="authority : ${authorities}"
-                      th:value="${authority.id}"
-                      th:text="${authority.name}">
-              </option>
-            </select>
-          </div>
-
+          <button type="button"
+                  class="button button-primary"
+                  onclick="openNotificationModal()">
+            + Add Notification
+          </button>
         </div>
+
+        <div class="table-wrapper">
+          <table id="authorityNotificationTable">
+
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>Authority</th>
+              <th>Notification Date</th>
+              <th>Reference Number</th>
+              <th>Status</th>
+              <th>Remark</th>
+              <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="notification : ${authorityNotifications}">
+
+              <td th:text="${notification.id}"></td>
+
+              <td th:text="${notification.authorityDescription}"></td>
+
+              <td th:text="${notification.date != null
+                    ? #temporals.format(notification.date, 'dd-MMM-yyyy')
+                    : '-'}"></td>
+
+              <td th:text="${notification.reference ?: '-'}"></td>
+
+              <td th:text="${notification.status ?: '-'}"></td>
+
+              <td th:text="${notification.remark ?: '-'}"></td>
+
+              <td>
+                <button type="button"
+                        class="edit-button"
+                        th:attr="onclick=|editNotification(
+                                '${notification.id}',
+                                '${notification.authorityDescription}',
+                                '${notification.date}',
+                                '${notification.reference}',
+                                '${notification.status}',
+                                '${notification.remark}'
+                            )|">
+                  Edit
+                </button>
+
+                <button type="button"
+                        class="delete-button"
+                        th:attr="onclick=|deleteNotification(${notification.id})|">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(authorityNotifications)}">
+              <td colspan="7" class="empty-state">
+                No authority notifications recorded.
+              </td>
+            </tr>
+
+            </tbody>
+          </table>
+        </div>
+
       </div>
+
 
       <!-- TAB 4: FOLLOW-UP -->
       <div id="follow-up" class="tab-content">
@@ -187,16 +262,7 @@
 
         <div class="form-grid">
 
-          <div class="form-group full-width">
-            <label>SAG ME Status</label>
-            <select th:field="*{sagStatus}">
-              <option value="">-- Select SAG ME status --</option>
-              <option th:each="status : ${sagStatuses}"
-                      th:value="${status.name()}"
-                      th:text="${status.description}">
-              </option>
-            </select>
-          </div>
+
 
           <div class="form-group full-width">
             <label>Root Cause</label>
@@ -223,6 +289,85 @@
         </div>
       </div>
 
+      <!-- TAB 5: SAG ME REVIEW HISTORY -->
+      <div id="sag-review-history" class="tab-content">
+
+        <div class="section-heading">
+          <h4 class="section-title">SAG ME review history</h4>
+
+          <button type="button"
+                  class="button button-primary"
+                  onclick="openSAGMEReviewModal()">
+            + Add SAG review
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="SAGReviewTable">
+
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>Report #</th>
+              <th>SAG #</th>
+              <th>SAG date</th>
+              <th>Status</th>
+              <th>Review details</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="review : ${reviews}">
+
+              <td th:text="${notification.id}"></td>
+
+              <td th:text="${notification.authorityDescription}"></td>
+
+              <td th:text="${notification.date != null
+                    ? #temporals.format(notification.date, 'dd-MMM-yyyy')
+                    : '-'}"></td>
+
+              <td th:text="${notification.reference ?: '-'}"></td>
+
+              <td th:text="${notification.status ?: '-'}"></td>
+
+              <td th:text="${notification.remark ?: '-'}"></td>
+
+              <td>
+                <button type="button"
+                        class="edit-button"
+                        th:attr="onclick=|editNotification(
+                                '${notification.id}',
+                                '${notification.authorityDescription}',
+                                '${notification.date}',
+                                '${notification.reference}',
+                                '${notification.status}',
+                                '${notification.remark}'
+                            )|">
+                  Edit
+                </button>
+
+                <button type="button"
+                        class="delete-button"
+                        th:attr="onclick=|deleteNotification(${notification.id})|">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(authorityNotifications)}">
+              <td colspan="7" class="empty-state">
+                No authority notifications recorded.
+              </td>
+            </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
       <!-- Save / Cancel -->
       <div class="form-actions">
         <a th:href="@{/reports}" class="button button-secondary">
@@ -236,9 +381,146 @@
 
     </div>
   </form>
+
+  <!-- AUTHORITY NOTIFICATION MODAL -->
+  <div id="notificationModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+        <h3 id="notificationModalTitle">Add Authority Notification</h3>
+        <button type="button"
+                class="modal-close"
+                onclick="closeNotificationModal()">
+          &times;
+        </button>
+      </div>
+
+      <form id="notificationForm"
+            th:action="@{/authority-notifications/save}"
+            method="post">
+
+        <input type="hidden" name="id" id="notificationId">
+
+        <input type="hidden"
+               name="reportId"
+               th:value="${report.id}">
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label>Authority</label>
+            <select name="authorityDescription" id="notificationAuthority" required>
+
+              <option value="">-- Select Authority --</option>
+
+              <option value="IAA">IAA</option>
+              <option value="EASA">EASA</option>
+              <option value="AAK">AAK</option>
+              <option value="NIA">NIA</option>
+              <option value="CAA">CAA</option>
+              <option value="Other">Other</option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Notification Date</label>
+            <input type="date"
+                   name="date"
+                   id="notificationDate">
+          </div>
+
+          <div class="form-group">
+            <label>Reference Number</label>
+            <input type="text"
+                   name="reference"
+                   id="notificationReference">
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select name="status" id="notificationStatus">
+              <option value="">-- Select Status --</option>
+              <option value="Draft">Draft</option>
+              <option value="Sent">Sent</option>
+              <option value="Acknowledged">Acknowledged</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Remark</label>
+            <textarea name="remark"
+                      id="notificationRemark"
+                      rows="3"></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button"
+                  class="button button-secondary"
+                  onclick="closeNotificationModal()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="button button-primary">
+            Save Notification
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+
+
 </main>
 
 <script>
+
+function openNotificationModal() {
+
+    document.getElementById('notificationForm').reset();
+    document.getElementById('notificationId').value = '';
+
+    document.getElementById('notificationModalTitle').textContent =
+        'Add Authority Notification';
+
+    document.getElementById('notificationModal').classList.add('active');
+}
+
+function editNotification(id, authorityId, date, reference, status, remark) {
+
+    document.getElementById('notificationId').value = id;
+    document.getElementById('notificationAuthority').value = authorityId;
+    document.getElementById('notificationDate').value = date || '';
+    document.getElementById('notificationReference').value = reference || '';
+    document.getElementById('notificationStatus').value = status || '';
+    document.getElementById('notificationRemark').value = remark || '';
+
+    document.getElementById('notificationModalTitle').textContent =
+        'Edit Authority Notification';
+
+    document.getElementById('notificationModal').classList.add('active');
+}
+
+function closeNotificationModal() {
+    document.getElementById('notificationModal').classList.remove('active');
+}
+
+function deleteNotification(id) {
+
+    if (!confirm('Are you sure you want to delete this notification?')) {
+        return;
+    }
+
+    window.location.href = '/authority-notifications/delete/' + id
+        + '?reportId=' + document.querySelector('[name="id"]').value;
+}
+
     // Switch between horizontal tabs
     const tabButtons = document.querySelectorAll('.tab-button');
     const tabContents = document.querySelectorAll('.tab-content');

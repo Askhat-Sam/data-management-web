@@ -23,6 +23,12 @@ public class ReportController {
         this.authorityRepository = authorityRepository;
     }
 
+    @GetMapping
+    public String showReports(Model model) {
+        model.addAttribute("reports", reportRepository.findAll());
+        return "reports";
+    }
+
     @GetMapping("/new")
     public String newReport(Model model) {
 
@@ -31,9 +37,10 @@ public class ReportController {
         model.addAttribute("sagStatuses", SagStatus.values());
         model.addAttribute("authorities", authorityRepository.findAll());
 
-
         return "report-form";
     }
+
+
 
     @PostMapping("/save")
     public String saveReport(@ModelAttribute Report report) {
@@ -55,11 +62,7 @@ public class ReportController {
         return "redirect:/reports";
     }
 
-    @GetMapping
-    public String showReports(Model model) {
-        model.addAttribute("reports", reportRepository.findAll());
-        return "reports";
-    }
+
 
     @GetMapping("/edit/{id}")
     public String editReport(@PathVariable Long id, Model model) {

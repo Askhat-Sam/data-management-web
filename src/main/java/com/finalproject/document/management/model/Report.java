@@ -16,7 +16,6 @@ import java.util.List;
 @AllArgsConstructor
 @Entity
 @Table(name = "reports")
-@PrimaryKeyJoinColumn(name = "id")
 public class Report {
 
     @Id

@@ -1004,3 +1004,449 @@ tbody td {
                 padding: 15px;
             }
         }
+
+
+/* =========================================
+   ADD / EDIT SAFETY REPORT FORM
+========================================= */
+
+/* Form container */
+.page form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+}
+
+.form-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Form toolbar */
+.form-toolbar {
+    flex-shrink: 0;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: #edf2f5;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Scrollable form body */
+.form-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 24px;
+}
+
+/* Form grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 17px;
+}
+
+/* Section headings */
+.section-title {
+    grid-column: 1 / -1;
+    margin: 10px 0 2px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.form-group label {
+    margin-bottom: 6px;
+    color: #455a60;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.required {
+    color: #c15b52;
+    margin-left: 2px;
+}
+
+/* Inputs, selects and textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #cbd6dc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.form-group input,
+.form-group select {
+    height: 36px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group textarea.action-textarea {
+    min-height: 115px;
+}
+
+/* Focus state */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #627D98;
+    box-shadow: 0 0 0 2px rgba(98, 125, 152, 0.13);
+}
+
+/* Multiple selection */
+.form-group select[multiple] {
+    height: 125px;
+    padding: 5px;
+}
+
+.form-group select[multiple] option {
+    padding: 6px 8px;
+}
+
+/* Helper text */
+.hint {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Bottom action bar */
+.form-actions {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #f5f7f8;
+    border-top: 1px solid var(--border);
+}
+
+/* Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 105px;
+    height: 34px;
+    padding: 0 15px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.button-primary,
+.button:not(.button-secondary) {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.button-primary:hover,
+.button:not(.button-secondary):hover {
+    background: var(--primary-light);
+}
+
+.button-secondary {
+    background: #ffffff;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    background: #edf2f5;
+}
+
+/* Main page layout */
+.page {
+    overflow: hidden;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .page {
+        overflow-y: auto;
+        padding: 10px;
+    }
+
+    .page form {
+        min-height: 0;
+    }
+
+    .form-body {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+    }
+
+    .form-group.full-width,
+    .section-title {
+        grid-column: 1;
+    }
+
+    .form-actions {
+        padding: 10px;
+    }
+}
+
+/* Edit card layout */
+.edit-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* Fixed horizontal tab bar */
+.tab-bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 16px;
+    background: #edf2f5;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Tab buttons */
+.tab-button {
+    padding: 13px 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #647789;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-button:hover {
+    color: var(--primary);
+    background: #e5ebef;
+}
+
+.tab-button.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: #ffffff;
+}
+
+/* Scrollable tab content */
+.tab-content {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 24px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Fixed bottom action bar */
+.form-actions {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #f5f7f8;
+    border-top: 1px solid var(--border);
+}
+
+/* Form must fill available page height */
+.page form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* ========================================
+   INVESTIGATIONS TABLE
+======================================== */
+
+#investigationsTable {
+    width: 100%;
+    min-width: 1450px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Column headers */
+
+#investigationsTable thead th {
+    position: relative;
+    padding: 12px 10px;
+    background: var(--table-header, #edf2f5);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Table cells */
+
+#investigationsTable tbody td {
+    padding: 11px 10px;
+    font-size: 13px;
+    color: var(--text, #344e46);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Row hover */
+
+#investigationsTable tbody tr:hover {
+    background: #f3f6f4;
+}
+
+/* Report subject */
+
+#investigationsTable .subject-cell {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Investigation ID */
+
+#investigationsTable tbody td:first-child {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Days open */
+
+#investigationsTable tbody td:nth-child(9) {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Closure date */
+
+#investigationsTable tbody td:nth-child(11) {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Edit button */
+
+#investigationsTable .edit-button {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Empty state */
+
+#investigationsTable .empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: #7a8994;
+    white-space: normal;
+}
+
+#investigationsTable .empty-state strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+/* Resizable column handles */
+
+#investigationsTable thead th .resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+}
+
+#investigationsTable thead th .resizer:hover,
+#investigationsTable thead th .resizer.active {
+    background: #a7b99a;
+}
+
+/* Prevent text selection while resizing */
+
+body.resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+

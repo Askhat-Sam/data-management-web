@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigations</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<!-- Shared sidebar -->
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="page">
+
+    <!-- Page-specific header -->
+    <div th:replace="~{fragments/page-header :: pageHeader(
+            'Investigations',
+            'Overview of safety investigations recorded in the database'
+        )}"></div>
+
+    <section class="table-card">
+
+        <div class="table-toolbar">
+
+            <div class="search-controls">
+
+                <input
+                        id="investigationSearch"
+                        class="search-box"
+                        type="search"
+                        placeholder="Search..."
+                        aria-label="Search investigations">
+
+                <select id="searchColumn" class="column-select">
+                    <option value="all">Search in all columns</option>
+                    <option value="0">Investigation ID</option>
+                    <option value="1">Report ID</option>
+                    <option value="2">Report Number</option>
+                    <option value="3">Report Date</option>
+                    <option value="4">Report Subject</option>
+                    <option value="5">Aircraft</option>
+                    <option value="6">Authority Informed</option>
+                    <option value="7">Investigation Stage</option>
+                    <option value="8">Days Open</option>
+                    <option value="9">Responsible</option>
+                    <option value="10">Closure Date</option>
+                </select>
+
+                <button type="button" class="toolbar-button" id="searchButton">
+                    Search
+                </button>
+
+                <button type="button" class="toolbar-button" id="clearButton">
+                    Clear
+                </button>
+
+            </div>
+
+            <a class="add-report-button" th:href="@{/investigations/new}">
+                Add investigation
+            </a>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="investigationsTable">
+
+                <colgroup>
+                    <col style="width: 110px">
+                    <col style="width: 85px">
+                    <col style="width: 100px">
+                    <col style="width: 110px">
+                    <col style="width: 280px">
+                    <col style="width: 100px">
+                    <col style="width: 160px">
+                    <col style="width: 150px">
+                    <col style="width: 90px">
+                    <col style="width: 150px">
+                    <col style="width: 110px">
+                    <col style="width: 75px">
+                </colgroup>
+
+                <thead>
+                <tr>
+                    <th>Investigation ID</th>
+                    <th>Report ID</th>
+                    <th>Report Number</th>
+                    <th>Report Date</th>
+                    <th>Report Subject</th>
+                    <th>Aircraft</th>
+                    <th>Authority Informed</th>
+                    <th>Investigation Stage</th>
+                    <th>Days Open</th>
+                    <th>Responsible</th>
+                    <th>Closure Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+
+
+                <tr th:each="investigation : ${investigations}">
+
+                    <!-- 1. Investigation ID -->
+                    <td th:text="${investigation.id}"></td>
+
+                    <!-- 2. Report database ID -->
+                    <td th:text="${investigation.report.id}"></td>
+
+                    <!-- 3. Report Number -->
+                    <td th:text="${investigation.report.reportId}"></td>
+
+                    <!-- 4. Report Date -->
+                    <td th:text="${investigation.report.reportDate != null ?
+        #temporals.format(investigation.report.reportDate, 'dd-MMM-yyyy') : '-'}">
+                    </td>
+
+                    <!-- 5. Report Subject -->
+                    <td class="subject-cell"
+                        th:text="${investigation.report.subject}"
+                        th:title="${investigation.report.subject}">
+                    </td>
+
+                    <!-- 6. Aircraft -->
+                    <td th:text="${investigation.report.aircraftRegistration}"></td>
+
+                    <!-- 7. Authority Informed -->
+                    <td th:text="${investigation.report.authorityInformedList}"></td>
+
+                    <!-- 8. Investigation Stage -->
+                    <td th:text="${investigation.investigationStage}"></td>
+
+                    <!-- 9. Days Open -->
+                    <td th:text="${investigation.report.reportDate == null ? '-' :
+                            T(java.time.temporal.ChronoUnit).DAYS.between(
+                                investigation.report.reportDate,
+                                investigation.closureDate != null ?
+                                    investigation.closureDate.toLocalDate() :
+                                    T(java.time.LocalDate).now()
+                            )}">
+                    </td>
+
+                    <!-- 10. Responsible -->
+                    <td th:text="${investigation.responsible}"></td>
+
+                    <!-- 11. Closure Date -->
+                    <td th:text="${investigation.closureDate != null ?
+        #dates.format(investigation.closureDate, 'dd-MMM-yyyy') : '-'}">
+                    </td>
+
+                    <!-- 12. Actions -->
+                    <td>
+                        <a th:href="@{/investigations/edit/{id}(id=${investigation.id})}"
+                           class="edit-button">
+                            Edit
+                        </a>
+                    </td>
+
+                </tr>
+
+
+
+                <tr th:if="${investigations == null or #lists.isEmpty(investigations)}">
+                    <td colspan="12" class="empty-state">
+                        <strong>No investigations found</strong>
+                        Create a new investigation to get started.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    // SEARCH FUNCTIONALITY
+
+    const searchInput = document.getElementById('investigationSearch');
+    const searchColumn = document.getElementById('searchColumn');
+    const searchButton = document.getElementById('searchButton');
+    const clearButton = document.getElementById('clearButton');
+
+    function searchInvestigations() {
+
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedColumn = searchColumn.value;
+
+        const rows = document.querySelectorAll(
+            '#investigationsTable tbody tr'
+        );
+
+        rows.forEach(row => {
+
+            if (row.querySelector('.empty-state')) return;
+
+            let text;
+
+            if (selectedColumn === 'all') {
+                text = row.textContent.toLowerCase();
+            } else {
+                const cell = row.cells[Number(selectedColumn)];
+                text = cell ? cell.textContent.toLowerCase() : '';
+            }
+
+            row.style.display = text.includes(query) ? '' : 'none';
+
+        });
+    }
+
+    searchButton.addEventListener('click', searchInvestigations);
+
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            searchInvestigations();
+        }
+    });
+
+    clearButton.addEventListener('click', function() {
+        searchInput.value = '';
+        searchColumn.value = 'all';
+        searchInvestigations();
+    });
+
+
+    // RESIZABLE COLUMNS
+
+    const table = document.getElementById('investigationsTable');
+    const columns = table.querySelectorAll('colgroup col');
+    const headers = table.querySelectorAll('thead th');
+
+    headers.forEach((header, index) => {
+
+        const resizer = document.createElement('div');
+        resizer.classList.add('resizer');
+
+        header.appendChild(resizer);
+
+        let startX;
+        let startWidth;
+
+        resizer.addEventListener('mousedown', function(e) {
+
+            startX = e.pageX;
+            startWidth = columns[index].getBoundingClientRect().width;
+
+            resizer.classList.add('active');
+            document.body.classList.add('resizing');
+
+            document.addEventListener('mousemove', resize);
+            document.addEventListener('mouseup', stopResize);
+
+            e.preventDefault();
+
+        });
+
+        function resize(e) {
+
+            const newWidth = startWidth + (e.pageX - startX);
+
+            if (newWidth >= 70) {
+                columns[index].style.width = newWidth + 'px';
+            }
+
+        }
+
+        function stopResize() {
+
+            resizer.classList.remove('active');
+            document.body.classList.remove('resizing');
+
+            document.removeEventListener('mousemove', resize);
+            document.removeEventListener('mouseup', stopResize);
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -72,13 +72,12 @@
                     <col style="width: 50px">
                     <col style="width: 85px">
                     <col style="width: 90px">
-                    <col style="width: 280px">
+                    <col style="width: 400px">
                     <col style="width: 115px">
-                    <col style="width: 100px">
-                    <col style="width: 100px">
                     <col style="width: 150px">
-                    <col style="width: 165px">
                     <col style="width: 130px">
+                    <col style="width: 165px">
+                    <col style="width: 100px">
                     <col style="width: 75px">
                 </colgroup>
 
@@ -89,8 +88,7 @@
                     <th>Date</th>
                     <th>Subject</th>
                     <th>Aircraft</th>
-                    <th>Airport</th>
-                    <th>Risk Level</th>
+                    <th>Authority</th>
                     <th>Report Type</th>
                     <th>SAG ME status</th>
                     <th>Status</th>
@@ -124,12 +122,8 @@
                         EI-ABC
                     </td>
 
-                    <td th:text="${report.airportOfOccurrence}">
-                        ALA
-                    </td>
-
-                    <td th:text="${report.riskLevel != null ? report.riskLevel : '-'}">
-                        -
+                    <td th:text="${report.authorityInformedList}">
+                        IAA
                     </td>
 
                     <td th:text="${report.kindOfReport}">

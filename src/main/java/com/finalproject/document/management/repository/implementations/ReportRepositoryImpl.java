@@ -21,10 +21,12 @@ public class ReportRepositoryImpl implements ReportRepository {
     @Override
     public List<Report> findAll() {
         return entityManager
-                .createQuery(
-                        "SELECT r FROM Report r ORDER BY r.id ASC",
-                        Report.class
-                )
+                .createQuery("""
+                SELECT DISTINCT r
+                FROM Report r
+                LEFT JOIN FETCH r.authorityInformedList
+                ORDER BY r.id ASC
+                """, Report.class)
                 .getResultList();
     }
 

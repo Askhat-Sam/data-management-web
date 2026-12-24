@@ -1,6 +1,7 @@
 package com.finalproject.document.management.repository.interfaces;
 
 import com.finalproject.document.management.model.Report;
+import com.finalproject.document.management.model.SagMeetingReview;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,4 +15,6 @@ public interface ReportRepository {
     Report update(Report report);
 
     Report findById(Long id);
+
+    void delete(Long id);
 }

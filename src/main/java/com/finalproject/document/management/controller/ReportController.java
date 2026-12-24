@@ -1,12 +1,9 @@
 package com.finalproject.document.management.controller;
 
-import com.finalproject.document.management.model.AuthorityNotification;
-import com.finalproject.document.management.model.Report;
-import com.finalproject.document.management.model.ReportStatus;
-import com.finalproject.document.management.model.SagStatus;
-import com.finalproject.document.management.repository.AuthorityRepository;
+import com.finalproject.document.management.model.*;
 import com.finalproject.document.management.repository.interfaces.AuthorityNotificationRepository;
 import com.finalproject.document.management.repository.interfaces.ReportRepository;
+import com.finalproject.document.management.repository.interfaces.SagMeetingReviewRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -14,25 +11,30 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/reports")
 public class ReportController {
-
     private final ReportRepository reportRepository;
     private final AuthorityNotificationRepository authorityNotificationRepository;
+    private final SagMeetingReviewRepository sagMeetingReviewRepository;
+    private static final Logger LOGGER =
+            Logger.getLogger(ReportController.class.getName());
 
-    public ReportController(ReportRepository reportRepository, AuthorityRepository authorityRepository, AuthorityNotificationRepository authorityNotificationRepository) {
+    public ReportController(ReportRepository reportRepository, AuthorityNotificationRepository authorityNotificationRepository, SagMeetingReviewRepository sagMeetingReviewRepository) {
         this.reportRepository = reportRepository;
         this.authorityNotificationRepository = authorityNotificationRepository;
+        this.sagMeetingReviewRepository = sagMeetingReviewRepository;
     }
 
     @GetMapping
     public String showReports(Model model) {
 
+        LOGGER.info("Request all report from DB");
         List<Report> reports = reportRepository.findAll();
+        LOGGER.info("Request all report from DB has been received");
 
         // Collect report IDs
         List<Long> reportIds = reports.stream()
@@ -65,6 +67,12 @@ public class ReportController {
         }
 
         model.addAttribute("reports", reports);
+        LOGGER.info("Request all sag reviews from DB");
+        List<SagMeetingReview> sagReviews =
+                sagMeetingReviewRepository.findByReportIds(reportIds);
+        LOGGER.info("Request all sag reviews from DB has been received");
+
+        model.addAttribute("sagReviews", sagReviews);
 
         return "reports";
     }
@@ -92,10 +100,32 @@ public class ReportController {
         return "redirect:/reports";
     }
 
+    @PostMapping("/saveSAGReview")
+    public String saveSAGReview(
+            @ModelAttribute SagMeetingReview sagReview,
+            @RequestParam Long reportId) {
+
+        Report report = reportRepository.findById(reportId);
+
+        if (report == null) {
+            return "redirect:/reports";
+        }
+
+        sagReview.setReport(report);
+
+        if (sagReview.getId() == null) {
+            sagMeetingReviewRepository.save(sagReview);
+        } else {
+            sagMeetingReviewRepository.update(sagReview);
+        }
+
+        return "redirect:/reports/edit/" + reportId;
+    }
+
     @PostMapping("/update")
     public String updateReport(@ModelAttribute Report report) {
 
-        report.setAuthorityNotifications(new ArrayList<>());
+//        report.setAuthorityNotifications(new ArrayList<>());
 
         reportRepository.update(report);
 
@@ -115,13 +145,26 @@ public class ReportController {
         List<AuthorityNotification> authorityNotifications =
                 authorityNotificationRepository.findByReportId(report.getId());
 
+        List<SagMeetingReview> sagReviews =
+                sagMeetingReviewRepository.findByReportId(report.getId());
+
         System.out.println("Editing report ID: " + report.getId());
         System.out.println("Notifications found: " + authorityNotifications.size());
+        System.out.println("SAG reviews found: " + sagReviews.size());
 
         model.addAttribute("report", report);
         model.addAttribute("authorityNotifications", authorityNotifications);
+        model.addAttribute("sagReviews", sagReviews);
         model.addAttribute("sagStatuses", SagStatus.values());
 
         return "report-edit";
     }
+
+    @PostMapping("delete/{id}")
+    public String deleteReport(@PathVariable Long id){
+
+        reportRepository.delete(id);
+        return "redirect:/reports";
+    }
+
 }

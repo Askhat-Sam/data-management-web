@@ -4,10 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edit Safety Report</title>
-  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/fluent-theme.css}">
+  <link rel="stylesheet" th:href="@{/css/edit-report.css}">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
 </head>
 
 <body>
+
+<!--<div style="font-size: 30px; padding: 20px;">-->
+<!--  <i class="bi bi-house"></i> Home icon test-->
+<!--  <i class="bi bi-bar-chart-line"></i> Reports icon test-->
+<!--</div>-->
 
 <!-- Shared sidebar -->
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
@@ -56,7 +65,7 @@
 
         <button type="button"
                 class="tab-button"
-                data-tab="follow-up">
+                data-tab="sag-review-history">
           SAG ME review history
         </button>
       </div>
@@ -70,7 +79,7 @@
 
           <div class="form-group">
             <label>ID</label>
-            <input type="text" th:field="*{id}">
+            <input type="text" th:field="*{id}" readonly>
           </div>
 
           <div class="form-group">
@@ -258,7 +267,7 @@
       <!-- TAB 4: FOLLOW-UP -->
       <div id="follow-up" class="tab-content">
 
-        <h4 class="section-title">SAG ME and Corrective Actions</h4>
+        <h4 class="section-title">Follow up actions</h4>
 
         <div class="form-grid">
 
@@ -293,12 +302,12 @@
       <div id="sag-review-history" class="tab-content">
 
         <div class="section-heading">
-          <h4 class="section-title">SAG ME review history</h4>
+          <h4 class="section-title">SAG ME Review History</h4>
 
           <button type="button"
                   class="button button-primary"
                   onclick="openSAGMEReviewModal()">
-            + Add SAG review
+            + Add SAG Review
           </button>
         </div>
 
@@ -310,55 +319,54 @@
               <th>ID</th>
               <th>Report #</th>
               <th>SAG #</th>
-              <th>SAG date</th>
+              <th>SAG Date</th>
               <th>Status</th>
-              <th>Review details</th>
+              <th>Review Details</th>
+              <th>Actions</th>
             </tr>
             </thead>
 
             <tbody>
-            <tr th:each="review : ${reviews}">
+            <tr th:each="review : ${sagReviews}">
 
-              <td th:text="${notification.id}"></td>
+              <td th:text="${review.id}"></td>
 
-              <td th:text="${notification.authorityDescription}"></td>
+              <td th:text="${report.reportId}"></td>
 
-              <td th:text="${notification.date != null
-                    ? #temporals.format(notification.date, 'dd-MMM-yyyy')
+              <td th:text="${review.sagNumber}"></td>
+
+              <td th:text="${review.sagDate != null
+                    ? #dates.format(review.sagDate, 'dd-MMM-yyyy')
                     : '-'}"></td>
 
-              <td th:text="${notification.reference ?: '-'}"></td>
+              <td th:text="${review.sagStatus ?: '-'}"></td>
 
-              <td th:text="${notification.status ?: '-'}"></td>
-
-              <td th:text="${notification.remark ?: '-'}"></td>
+              <td th:text="${review.sagReview ?: '-'}"></td>
 
               <td>
                 <button type="button"
                         class="edit-button"
-                        th:attr="onclick=|editNotification(
-                                '${notification.id}',
-                                '${notification.authorityDescription}',
-                                '${notification.date}',
-                                '${notification.reference}',
-                                '${notification.status}',
-                                '${notification.remark}'
-                            )|">
+                        th:attr="data-id=${review.id},
+                                     data-number=${review.sagNumber},
+                                     data-date=${review.sagDate},
+                                     data-status=${review.sagStatus},
+                                     data-review=${review.sagReview}"
+                        onclick="editSAGMEReview(this)">
                   Edit
                 </button>
 
                 <button type="button"
                         class="delete-button"
-                        th:attr="onclick=|deleteNotification(${notification.id})|">
+                        th:onclick="|deleteSAGMEReview(${review.id})|">
                   Delete
                 </button>
               </td>
 
             </tr>
 
-            <tr th:if="${#lists.isEmpty(authorityNotifications)}">
+            <tr th:if="${#lists.isEmpty(sagReviews)}">
               <td colspan="7" class="empty-state">
-                No authority notifications recorded.
+                No SAG ME reviews recorded.
               </td>
             </tr>
 
@@ -475,11 +483,167 @@
     </div>
   </div>
 
+  <!-- SAG ME REVIEW MODAL -->
+  <div id="sagReviewModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+        <h3 id="sagReviewModalTitle">Add SAG ME Review</h3>
+
+        <button type="button"
+                class="modal-close"
+                onclick="closeSAGMEReviewModal()">
+          &times;
+        </button>
+      </div>
+
+      <form id="sagReviewForm"
+            th:action="@{/reports/saveSAGReview}"
+            method="post">
+
+        <!-- Review ID: empty for new review -->
+        <input type="hidden"
+               name="id"
+               id="sagReviewId">
+
+        <!-- Associated Report primary key -->
+        <input type="hidden"
+               name="reportId"
+               th:value="${report.id}">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>SAG Number</label>
+
+            <input type="number"
+                   name="sagNumber"
+                   id="sagReviewNumber"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>SAG Date</label>
+
+            <input type="date"
+                   name="sagDate"
+                   id="sagReviewDate"
+                   required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Status</label>
+
+            <select name="sagStatus"
+                    id="sagReviewStatus"
+                    required>
+
+              <option value="">-- Select Status --</option>
+              <option value="Discussed">Discussed</option>
+              <option value="Keep Open">Keep Open</option>
+              <option value="Not Discussed">Not Discussed</option>
+
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Review Details</label>
+
+            <textarea name="sagReview"
+                      id="sagReviewDetails"
+                      rows="5"
+                      placeholder="Enter SAG ME review details..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button type="button"
+                  class="button button-secondary"
+                  onclick="closeSAGMEReviewModal()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="button button-primary">
+            Save Review
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
 
 
 </main>
 
 <script>
+
+// Open modal for adding a new SAG review
+function openSAGMEReviewModal() {
+
+    document.getElementById('sagReviewForm').reset();
+
+    document.getElementById('sagReviewId').value = '';
+
+    document.getElementById('sagReviewModalTitle').textContent =
+        'Add SAG ME Review';
+
+    document.getElementById('sagReviewModal').classList.add('active');
+}
+
+
+// Open modal for editing an existing SAG review
+function editSAGMEReview(button) {
+
+    document.getElementById('sagReviewId').value =
+        button.dataset.id;
+
+    document.getElementById('sagReviewNumber').value =
+        button.dataset.number || '';
+
+    document.getElementById('sagReviewDate').value =
+        button.dataset.date || '';
+
+    document.getElementById('sagReviewStatus').value =
+        button.dataset.status || '';
+
+    document.getElementById('sagReviewDetails').value =
+        button.dataset.review || '';
+
+    document.getElementById('sagReviewModalTitle').textContent =
+        'Edit SAG ME Review';
+
+    document.getElementById('sagReviewModal').classList.add('active');
+}
+
+
+// Close modal
+function closeSAGMEReviewModal() {
+
+    document.getElementById('sagReviewModal').classList.remove('active');
+}
+
+
+// Delete SAG review
+function deleteSAGMEReview(id) {
+
+    if (!confirm('Are you sure you want to delete this SAG ME review?')) {
+        return;
+    }
+
+    const reportId = document.querySelector(
+        '#sagReviewForm [name="reportId"]'
+    ).value;
+
+    window.location.href =
+        '/sag-reviews/delete/' + id + '?reportId=' + reportId;
+}
 
 function openNotificationModal() {
 

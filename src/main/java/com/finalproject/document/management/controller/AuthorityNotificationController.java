@@ -7,12 +7,17 @@ import com.finalproject.document.management.repository.interfaces.ReportReposito
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.logging.Logger;
+
 @Controller
 @RequestMapping("/authority-notifications")
 public class AuthorityNotificationController {
 
     private final AuthorityNotificationRepository authorityNotificationRepository;
     private final ReportRepository reportRepository;
+
+    private static final Logger LOGGER =
+            Logger.getLogger(AuthorityNotificationController.class.getName());
 
     public AuthorityNotificationController(
             AuthorityNotificationRepository authorityNotificationRepository, ReportRepository reportRepository) {

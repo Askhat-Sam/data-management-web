@@ -6,7 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Safety Report</title>
 
-    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/fluent-theme.css}">
+    <link rel="stylesheet" th:href="@{/css/add-report.css}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -170,11 +178,11 @@
                     <div class="form-group">
                         <label for="authorityInformedList">Authorities Informed</label>
                         <select id="authorityInformedList"
-                                th:field="*{authorityInformedList}" multiple>
-                            <option th:each="authority : ${authorities}"
-                                    th:value="${authority.id}"
-                                    th:text="${authority.name}">
-                            </option>
+                                th:field="*{authorityNames}" multiple>
+<!--                            <option th:each="authority : ${authorities}"-->
+<!--                                    th:value="${authority.id}"-->
+<!--                                    th:text="${authority.name}">-->
+<!--                            </option>-->
                         </select>
                         <small class="hint">
                             Hold Ctrl (Windows) or Command (Mac) to select multiple authorities.

@@ -1,0 +1,274 @@
+
+/* =========================================================
+   ADD SAFETY REPORT
+   Fluent-inspired form layout
+   Full-page vertical scrolling
+   ========================================================= */
+
+/* ---------- Page scrolling ---------- */
+
+html,
+body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+body {
+    background: #f5f7f9;
+}
+
+.page {
+    position: relative;
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px 24px;
+}
+
+/* ---------- Page heading ---------- */
+
+.page-heading {
+    flex: 0 0 auto;
+    margin-bottom: 14px;
+}
+
+/* ---------- Form ---------- */
+
+.page > form {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+}
+
+.form-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    overflow: visible;
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+    box-shadow: 0 2px 7px rgba(35, 50, 65, 0.045);
+}
+
+/* ---------- Toolbar ---------- */
+
+.form-toolbar {
+    display: flex;
+    align-items: center;
+    min-height: 43px;
+    padding: 10px 18px;
+    background: #edf2f6;
+    border-bottom: 1px solid #dce3e8;
+    border-radius: 6px 6px 0 0;
+    color: #35485a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ---------- Form body ---------- */
+
+.form-body {
+    display: block;
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 18px 20px 22px;
+}
+
+/* ---------- Grid ---------- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 16px;
+    align-items: start;
+}
+
+/* Section titles must always occupy the full row */
+.form-grid > .section-title {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 0 0 9px;
+    border-bottom: 1px solid #e2e8ed;
+    color: #35485a;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.form-grid > .section-title:first-child {
+    margin-top: 0;
+}
+
+/* ---------- Form groups ---------- */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    margin: 0;
+    color: #344454;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.required {
+    color: #c43e3e;
+}
+
+/* ---------- Inputs ---------- */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5de;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263442;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    outline: none;
+    box-shadow: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #aebdca;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3978d4;
+    box-shadow: 0 0 0 2px rgba(57, 120, 212, .12);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group textarea.action-textarea {
+    min-height: 115px;
+}
+
+.form-group select[multiple] {
+    min-height: 115px;
+    padding: 5px;
+}
+
+.form-group select[multiple] option {
+    padding: 5px 8px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #7b8995;
+    opacity: 1;
+}
+
+.hint {
+    color: #697987;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* ---------- Form actions ---------- */
+
+.form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, .97);
+    border-top: 1px solid #dce3e8;
+    border-radius: 0 0 6px 6px;
+}
+
+.form-actions .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 16px;
+    border: 1px solid #3978d4;
+    border-radius: 4px;
+    background: #3978d4;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.form-actions .button:hover {
+    background: #2868bd;
+    border-color: #2868bd;
+}
+
+.form-actions .button-secondary {
+    background: #ffffff;
+    border-color: #cbd5de;
+    color: #465665;
+}
+
+.form-actions .button-secondary:hover {
+    background: #f1f5f8;
+    border-color: #aebbc7;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .page {
+        padding: 12px;
+    }
+
+    .form-body {
+        padding: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+    }
+
+    .form-grid > .section-title,
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+}

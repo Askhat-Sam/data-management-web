@@ -1,10 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Safety Reports</title>
-    <link rel="stylesheet" th:href="@{/css/app.css}">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Application theme -->
+    <link rel="stylesheet" th:href="@{/css/fluent-theme.css}">
+
+    <!-- JavaFX-inspired data grid -->
+    <link rel="stylesheet" th:href="@{/css/reports-table.css}">
+
 </head>
 
 <body>
@@ -14,75 +31,125 @@
 
 <main class="page">
 
-    <!-- Page-specific header -->
+    <!-- Page header -->
     <div th:replace="~{fragments/page-header :: pageHeader(
-            'Safety Reports',
-            'Overview of reports recorded in the database'
-        )}"></div>
+        'Safety Reports',
+        'Overview of reports recorded in the database'
+    )}"></div>
+
 
     <section class="table-card">
 
-        <div class="table-toolbar">
+        <!-- =================================================
+             TOOLBAR
+             ================================================= -->
 
-            <div class="search-controls">
 
-                <input
-                        id="reportSearch"
-                        class="search-box"
-                        type="search"
-                        placeholder="Search..."
-                        aria-label="Search reports">
+        <!-- TOOLBAR -->
+        <div class="fx-toolbar">
 
-                <select id="searchColumn" class="column-select">
-                    <option value="all">Search in all columns</option>
-                    <option value="0">Report ID</option>
-                    <option value="1">Date</option>
-                    <option value="2">Subject</option>
-                    <option value="3">Aircraft</option>
-                    <option value="4">Airport</option>
-                    <option value="5">Risk Level</option>
+            <!-- Search and record count -->
+            <div class="fx-search-controls">
+
+                <input type="text"
+                       id="reportSearch"
+                       class="fx-search-box"
+                       placeholder="Search data...">
+
+                <select id="searchColumn"
+                        class="fx-column-select"
+                        title="Search column">
+                    <option value="all">All columns</option>
+                    <option value="1">Report ID</option>
+                    <option value="2">Date</option>
+                    <option value="3">Subject</option>
+                    <option value="4">Aircraft</option>
+                    <option value="5">Authority</option>
                     <option value="6">Report Type</option>
                     <option value="7">SAG ME Status</option>
                     <option value="8">Status</option>
                 </select>
 
-                <button type="button" class="toolbar-button" id="searchButton">
-                    Search
-                </button>
-
-                <button type="button" class="toolbar-button" id="clearButton">
-                    Clear
-                </button>
+                <div class="fx-record-count">
+                    Loaded
+                    <strong th:text="${reports != null ? reports.size() : 0}">0</strong>
+                    report(s)
+                </div>
 
             </div>
 
-            <a class="add-report-button" th:href="@{/reports/new}">
-                Add report
-            </a>
+            <!-- Actions -->
+            <div class="fx-action-controls">
+
+                <button type="button" class="fx-toolbar-button">
+                    <i class="bi bi-funnel"></i>
+                    Filter
+                </button>
+
+                <button type="button" class="fx-toolbar-button">
+                    <i class="bi bi-layout-three-columns"></i>
+                    Columns
+                </button>
+
+                <button type="button" class="fx-toolbar-button">
+                    <i class="bi bi-download"></i>
+                    Export
+                </button>
+
+                <a th:href="@{/reports/new}" class="fx-add-button">
+                    <i class="bi bi-plus-lg"></i>
+                    Create New
+                </a>
+
+            </div>
 
         </div>
 
-        <div class="table-wrapper">
 
-            <table id="reportsTable">
 
-                <!-- Initial column widths -->
+        <!-- =================================================
+             RECORD COUNT
+             ================================================= -->
 
+<!--        <div class="fx-record-count">-->
+
+<!--            Loaded-->
+<!--            <strong th:text="${reports != null ? reports.size() : 0}">0</strong>-->
+<!--            report(s) from database.-->
+
+<!--        </div>-->
+
+
+        <!-- =================================================
+             REPORTS TABLE
+             ================================================= -->
+
+        <div class="fx-grid-container">
+
+            <table id="reportsTable" class="fx-table" tabindex="0">
+
+                <!-- Column widths -->
                 <colgroup>
+
                     <col style="width: 50px">
                     <col style="width: 85px">
-                    <col style="width: 90px">
+                    <col style="width: 110px">
                     <col style="width: 400px">
                     <col style="width: 115px">
                     <col style="width: 150px">
                     <col style="width: 130px">
                     <col style="width: 165px">
-                    <col style="width: 100px">
-                    <col style="width: 75px">
+                    <col style="width: 110px">
+                    <col style="width: 65px">
+
                 </colgroup>
 
+
+                <!-- Table header -->
                 <thead>
+
                 <tr>
+
                     <th>ID</th>
                     <th>Report ID</th>
                     <th>Date</th>
@@ -90,69 +157,137 @@
                     <th>Aircraft</th>
                     <th>Authority</th>
                     <th>Report Type</th>
-                    <th>SAG ME status</th>
+                    <th>SAG ME Status</th>
                     <th>Status</th>
                     <th>Actions</th>
+
                 </tr>
+
                 </thead>
 
+
+                <!-- Table body -->
                 <tbody>
 
                 <tr th:each="report : ${reports}">
 
-                    <td th:text="${report.id}">
+                    <!-- ID -->
+                    <td th:text="${report.id}"
+                        th:title="${report.id}">
                         1
                     </td>
 
-                    <td th:text="${report.reportId}">
+
+                    <!-- Report ID -->
+                    <td th:text="${report.reportId}"
+                        th:title="${report.reportId}">
                         16425
                     </td>
 
-                    <td th:text="${report.reportDate != null ? #temporals.format(report.reportDate, 'dd-MMM-yyyy') : ''}">
+
+                    <!-- Date -->
+                    <td th:text="${report.reportDate != null
+                        ? #temporals.format(report.reportDate, 'dd-MMM-yyyy')
+                        : ''}"
+                        th:title="${report.reportDate != null
+                        ? #temporals.format(report.reportDate, 'dd-MMM-yyyy')
+                        : ''}">
                         15-Dec-2026
                     </td>
 
+
+                    <!-- Subject -->
                     <td class="subject-cell"
                         th:text="${report.subject}"
                         th:title="${report.subject}">
                         Example report subject
                     </td>
 
-                    <td th:text="${report.aircraftRegistration}">
+
+                    <!-- Aircraft -->
+                    <td th:text="${report.aircraftRegistration}"
+                        th:title="${report.aircraftRegistration}">
                         EI-ABC
                     </td>
 
-                    <td th:text="${report.authorityNames}">IAA, EASA</td>
 
-                    <td th:text="${report.kindOfReport}">
+                    <!-- Authority -->
+                    <td th:text="${report.authorityNames}"
+                        th:title="${report.authorityNames}">
+                        IAA, EASA
+                    </td>
+
+
+                    <!-- Report type -->
+                    <td th:text="${report.kindOfReport}"
+                        th:title="${report.kindOfReport}">
                         Safety Report
                     </td>
 
-                    <td th:text="${report.sagStatus}">
+
+                    <!-- SAG ME status -->
+                    <td th:text="${report.sagStatus}"
+                        th:title="${report.sagStatus}">
                         SAG ME status
                     </td>
 
+
+                    <!-- Report status -->
                     <td>
-                        <span class="status"
-                              th:text="${report.reportStatus != null ? report.reportStatus : 'Not assigned'}">
+
+                        <span class="fx-status"
+                              th:text="${report.reportStatus != null
+                                  ? report.reportStatus
+                                  : 'Not assigned'}">
+
                             Open
+
                         </span>
+
                     </td>
 
-                    <td>
+
+                    <!-- Actions -->
+                    <td class="fx-actions-cell">
+                        <!-- Edit -->
                         <a th:href="@{/reports/edit/{id}(id=${report.id})}"
-                           class="edit-button">
-                            Edit
+                           class="fx-edit-button"
+                           title="Edit report"
+                           aria-label="Edit report">
+                            <i class="bi bi-pencil-square"></i>
                         </a>
+
+                        <!-- Delete -->
+                        <form th:action="@{/reports/delete/{id}(id=${report.id})}"
+                              method="post"
+                              class="fx-delete-form"
+                              onsubmit="return confirm('Are you sure you want to delete this report?');">
+
+                            <button type="submit"
+                                    class="fx-delete-button"
+                                    title="Delete report"
+                                    aria-label="Delete report">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </form>
                     </td>
 
                 </tr>
 
+
+                <!-- Empty state -->
                 <tr th:if="${reports == null or #lists.isEmpty(reports)}">
-                    <td colspan="10" class="empty-state">
+
+                    <td colspan="10" class="fx-empty-state">
+
+                        <i class="bi bi-file-earmark-text"></i>
+
                         <strong>No reports found</strong>
-                        Create a new report to get started.
+
+                        <span>Create a new report to get started.</span>
+
                     </td>
+
                 </tr>
 
                 </tbody>
@@ -165,106 +300,153 @@
 
 </main>
 
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
 <script>
 
-    // SEARCH FUNCTIONALITY
+    /* =====================================================
+   SEARCH
+   ===================================================== */
 
-    // SEARCH FUNCTIONALITY
+const searchInput = document.getElementById('reportSearch');
+const searchColumn = document.getElementById('searchColumn');
 
-    const searchInput = document.getElementById('reportSearch');
-    const searchColumn = document.getElementById('searchColumn');
-    const searchButton = document.getElementById('searchButton');
-    const clearButton = document.getElementById('clearButton');
 
-    function searchReports() {
+function searchReports() {
 
-        const query = searchInput.value.toLowerCase().trim();
-        const selectedColumn = searchColumn.value;
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedColumn = searchColumn.value;
 
-        const rows = document.querySelectorAll(
-            '#reportsTable tbody tr'
-        );
+    const rows = document.querySelectorAll(
+        '#reportsTable tbody tr'
+    );
 
-        rows.forEach(row => {
+    rows.forEach(row => {
 
-            if (row.querySelector('.empty-state')) return;
+        if (row.querySelector('.fx-empty-state')) {
+            return;
+        }
 
-            let text;
+        let text = '';
 
-            if (selectedColumn === 'all') {
-                text = row.textContent.toLowerCase();
-            } else {
-                const cell = row.cells[Number(selectedColumn)];
-                text = cell ? cell.textContent.toLowerCase() : '';
+        if (selectedColumn === 'all') {
+            text = row.textContent.toLowerCase();
+        } else {
+            const cell = row.cells[Number(selectedColumn)];
+            text = cell ? cell.textContent.toLowerCase() : '';
+        }
+
+        row.style.display = text.includes(query) ? '' : 'none';
+
+    });
+
+}
+
+
+/* Search automatically while typing */
+searchInput.addEventListener('input', searchReports);
+
+/* Update search when column changes */
+searchColumn.addEventListener('change', searchReports);
+
+    /* =====================================================
+       SELECTED ROW
+       ===================================================== */
+
+    const tableRows = document.querySelectorAll(
+        '#reportsTable tbody tr'
+    );
+
+
+    tableRows.forEach(row => {
+
+        if (row.querySelector('.fx-empty-state')) {
+            return;
+        }
+
+        row.addEventListener('click', function(event) {
+
+            // Do not interfere with links or buttons
+            if (event.target.closest('a, button')) {
+                return;
             }
 
-            row.style.display = text.includes(query) ? '' : 'none';
+            tableRows.forEach(r => {
+                r.classList.remove('selected-row');
+            });
+
+            this.classList.add('selected-row');
 
         });
-    }
 
-    searchButton.addEventListener('click', searchReports);
-
-    searchInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-            searchReports();
-        }
-    });
-
-    clearButton.addEventListener('click', function() {
-        searchInput.value = '';
-        searchColumn.value = 'all';
-        searchReports();
     });
 
 
-    // RESIZABLE COLUMNS
+    /* =====================================================
+       RESIZABLE COLUMNS
+       ===================================================== */
 
     const table = document.getElementById('reportsTable');
+
     const columns = table.querySelectorAll('colgroup col');
     const headers = table.querySelectorAll('thead th');
+
 
     headers.forEach((header, index) => {
 
         const resizer = document.createElement('div');
-        resizer.classList.add('resizer');
+
+        resizer.classList.add('fx-column-resizer');
 
         header.appendChild(resizer);
 
         let startX;
         let startWidth;
 
-        resizer.addEventListener('mousedown', function (e) {
 
-            startX = e.pageX;
-            startWidth = columns[index].getBoundingClientRect().width;
+        resizer.addEventListener('mousedown', function(event) {
+
+            startX = event.pageX;
+
+            startWidth = columns[index]
+                .getBoundingClientRect().width;
 
             resizer.classList.add('active');
-            document.body.classList.add('resizing');
 
-            document.addEventListener('mousemove', resize);
+            document.body.classList.add('fx-resizing');
+
+            document.addEventListener('mousemove', resizeColumn);
             document.addEventListener('mouseup', stopResize);
 
-            e.preventDefault();
+            event.preventDefault();
+            event.stopPropagation();
 
         });
 
-        function resize(e) {
 
-            const newWidth = startWidth + (e.pageX - startX);
+        function resizeColumn(event) {
 
-            if (newWidth >= 70) {
+            const newWidth = startWidth + (event.pageX - startX);
+
+            if (newWidth >= 50) {
+
                 columns[index].style.width = newWidth + 'px';
+
             }
 
         }
 
+
         function stopResize() {
 
             resizer.classList.remove('active');
-            document.body.classList.remove('resizing');
 
-            document.removeEventListener('mousemove', resize);
+            document.body.classList.remove('fx-resizing');
+
+            document.removeEventListener('mousemove', resizeColumn);
             document.removeEventListener('mouseup', stopResize);
 
         }
@@ -272,7 +454,6 @@
     });
 
 </script>
-
 
 </body>
 </html>

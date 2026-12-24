@@ -5,55 +5,90 @@
 
 <aside class="sidebar" th:fragment="sidebar">
 
+    <!-- Brand -->
     <div class="sidebar-brand">
-        <div class="brand-logo">UI</div>
-        <span class="brand-title">Username</span>
+
+        <div class="brand-logo">
+            <i class="bi"></i>
+        </div>
+
+        <span class="brand-title">DATA MANAGEMENT</span>
+
     </div>
 
+
+    <!-- Navigation -->
     <nav class="sidebar-nav">
 
+        <!-- Safety management -->
         <div class="sidebar-section">
-            <a th:href="@{/reports}" class="sidebar-link">
-                <span class="nav-icon">■</span>
+
+            <a th:href="@{/reports}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/reports')} ? ' active' : ''"
+               title="Safety Reports">
+
+                <i class="bi bi-file-earmark-text nav-icon"></i>
                 <span class="nav-label">Safety Reports</span>
+
             </a>
 
-            <a th:href="@{/hazards}" class="sidebar-link">
-                <span class="nav-icon">■</span>
-                <span class="nav-label">Hazard Register</span>
-            </a>
+            <a th:href="@{/investigations}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/investigations')} ? ' active' : ''"
+               title="Investigations">
 
-            <a th:href="@{/investigations}" class="sidebar-link">
-                <span class="nav-icon">■</span>
+                <i class="bi bi-search nav-icon"></i>
                 <span class="nav-label">Investigations</span>
+
             </a>
+
         </div>
 
+
+        <!-- Follow-up management -->
         <div class="sidebar-section">
-            <a th:href="@{/recommendations}" class="sidebar-link">
-                <span class="nav-icon">■</span>
+
+            <a th:href="@{/recommendations}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/recommendations')} ? ' active' : ''"
+               title="Recommendations">
+
+                <i class="bi bi-lightbulb nav-icon"></i>
                 <span class="nav-label">Recommendations</span>
+
             </a>
 
-            <a th:href="@{/corrective-actions}" class="sidebar-link">
-                <span class="nav-icon">■</span>
+            <a th:href="@{/corrective-actions}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/corrective-actions')} ? ' active' : ''"
+               title="Corrective Actions">
+
+                <i class="bi bi-check2-square nav-icon"></i>
                 <span class="nav-label">Corrective Actions</span>
+
             </a>
+
         </div>
 
+
+        <!-- Risk management -->
         <div class="sidebar-section">
-            <a th:href="@{/risk-assessment}" class="sidebar-link">
-                <span class="nav-icon">■</span>
-                <span class="nav-label">Risk Assessment</span>
+
+            <a th:href="@{/bowtie}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/bowtie')} ? ' active' : ''"
+               title="Bowtie Assessment">
+
+                <i class="bi bi-diagram-3 nav-icon"></i>
+                <span class="nav-label">Bowtie Assessment</span>
+
             </a>
 
-            <a th:href="@{/bowtie}" class="sidebar-link">
-                <span class="nav-icon">■</span>
-                <span class="nav-label">Bowtie Assessment</span>
-            </a>
         </div>
 
     </nav>
+
 </aside>
 
 </body>

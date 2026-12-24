@@ -1516,5 +1516,18 @@ body.resizing {
     margin-left: 6px;
 }
 
+.nav-icon {
+    font-size: 20px;
+    width: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+
+
+
 
 

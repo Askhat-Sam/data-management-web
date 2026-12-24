@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Investigations</title>
-    <link rel="stylesheet" th:href="@{/css/app.css}">
+
+    <title>Investigations | Safety Management</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/fluent-theme.css}">
+    <link rel="stylesheet" th:href="@{/css/reports-table.css}">
 </head>
 
 <body>
@@ -14,27 +24,30 @@
 
 <main class="page">
 
-    <!-- Page-specific header -->
+    <!-- Shared page header -->
     <div th:replace="~{fragments/page-header :: pageHeader(
-            'Investigations',
-            'Overview of safety investigations recorded in the database'
-        )}"></div>
+        'Investigations',
+        'Overview of safety investigations recorded in the database'
+    )}"></div>
 
-    <section class="table-card">
+    <section class="investigations-panel">
 
-        <div class="table-toolbar">
+        <!-- TOOLBAR -->
+        <div class="fx-toolbar">
 
-            <div class="search-controls">
+            <div class="fx-search-controls">
 
-                <input
-                        id="investigationSearch"
-                        class="search-box"
-                        type="search"
-                        placeholder="Search..."
-                        aria-label="Search investigations">
+                <input type="search"
+                       id="investigationSearch"
+                       class="fx-search-box"
+                       placeholder="Search investigations..."
+                       aria-label="Search investigations">
 
-                <select id="searchColumn" class="column-select">
-                    <option value="all">Search in all columns</option>
+                <select id="searchColumn"
+                        class="fx-column-select"
+                        title="Search column">
+
+                    <option value="all">All columns</option>
                     <option value="0">Investigation ID</option>
                     <option value="1">Report ID</option>
                     <option value="2">Report Number</option>
@@ -46,41 +59,56 @@
                     <option value="8">Days Open</option>
                     <option value="9">Responsible</option>
                     <option value="10">Closure Date</option>
+
                 </select>
 
-                <button type="button" class="toolbar-button" id="searchButton">
+                <button type="button"
+                        class="fx-toolbar-button"
+                        id="searchButton">
+                    <i class="bi bi-search"></i>
                     Search
                 </button>
 
-                <button type="button" class="toolbar-button" id="clearButton">
+                <button type="button"
+                        class="fx-toolbar-button"
+                        id="clearButton">
                     Clear
                 </button>
 
             </div>
 
-            <a class="add-report-button" th:href="@{/investigations/new}">
-                Add investigation
-            </a>
+            <div class="fx-action-controls">
+
+                <a th:href="@{/investigations/new}"
+                   class="fx-add-button">
+                    <i class="bi bi-plus-lg"></i>
+                    Add investigation
+                </a>
+
+            </div>
 
         </div>
 
-        <div class="table-wrapper">
 
-            <table id="investigationsTable">
+        <!-- Investigations table -->
+        <div class="fx-grid-container">
+
+            <table id="investigationsTable"
+                 >
 
                 <colgroup>
-                    <col style="width: 110px">
-                    <col style="width: 85px">
-                    <col style="width: 100px">
-                    <col style="width: 110px">
-                    <col style="width: 280px">
-                    <col style="width: 100px">
-                    <col style="width: 160px">
-                    <col style="width: 150px">
-                    <col style="width: 90px">
-                    <col style="width: 150px">
-                    <col style="width: 110px">
-                    <col style="width: 75px">
+                    <col style="width:110px">
+                    <col style="width:85px">
+                    <col style="width:100px">
+                    <col style="width:110px">
+                    <col style="width:280px">
+                    <col style="width:100px">
+                    <col style="width:160px">
+                    <col style="width:150px">
+                    <col style="width:90px">
+                    <col style="width:150px">
+                    <col style="width:110px">
+                    <col style="width:75px">
                 </colgroup>
 
                 <thead>
@@ -102,74 +130,78 @@
 
                 <tbody>
 
-
-
                 <tr th:each="investigation : ${investigations}">
 
-                    <!-- 1. Investigation ID -->
+                    <!-- Investigation ID -->
                     <td th:text="${investigation.id}"></td>
 
-                    <!-- 2. Report database ID -->
+                    <!-- Report database ID -->
                     <td th:text="${investigation.report.id}"></td>
 
-                    <!-- 3. Report Number -->
+                    <!-- Report Number -->
                     <td th:text="${investigation.report.reportId}"></td>
 
-                    <!-- 4. Report Date -->
+                    <!-- Report Date -->
                     <td th:text="${investigation.report.reportDate != null ?
-        #temporals.format(investigation.report.reportDate, 'dd-MMM-yyyy') : '-'}">
+                        #temporals.format(investigation.report.reportDate, 'dd-MMM-yyyy') : '-'}">
                     </td>
 
-                    <!-- 5. Report Subject -->
+                    <!-- Report Subject -->
                     <td class="subject-cell"
                         th:text="${investigation.report.subject}"
                         th:title="${investigation.report.subject}">
                     </td>
 
-                    <!-- 6. Aircraft -->
+                    <!-- Aircraft -->
                     <td th:text="${investigation.report.aircraftRegistration}"></td>
 
-                    <!-- 7. Authority Informed -->
+                    <!-- Authority Informed -->
                     <td th:text="${investigation.report.authorityNotifications}"></td>
 
-                    <!-- 8. Investigation Stage -->
+                    <!-- Investigation Stage -->
                     <td th:text="${investigation.investigationStage}"></td>
 
-                    <!-- 9. Days Open -->
+                    <!-- Days Open -->
                     <td th:text="${investigation.report.reportDate == null ? '-' :
-                            T(java.time.temporal.ChronoUnit).DAYS.between(
-                                investigation.report.reportDate,
-                                investigation.closureDate != null ?
-                                    investigation.closureDate.toLocalDate() :
-                                    T(java.time.LocalDate).now()
-                            )}">
+                        T(java.time.temporal.ChronoUnit).DAYS.between(
+                            investigation.report.reportDate,
+                            investigation.closureDate != null ?
+                                investigation.closureDate.toLocalDate() :
+                                T(java.time.LocalDate).now()
+                        )}">
                     </td>
 
-                    <!-- 10. Responsible -->
+                    <!-- Responsible -->
                     <td th:text="${investigation.responsible}"></td>
 
-                    <!-- 11. Closure Date -->
+                    <!-- Closure Date -->
                     <td th:text="${investigation.closureDate != null ?
-        #dates.format(investigation.closureDate, 'dd-MMM-yyyy') : '-'}">
+                        #dates.format(investigation.closureDate, 'dd-MMM-yyyy') : '-'}">
                     </td>
 
-                    <!-- 12. Actions -->
+                    <!-- Actions -->
                     <td>
                         <a th:href="@{/investigations/edit/{id}(id=${investigation.id})}"
-                           class="edit-button">
-                            Edit
+                           class="btn btn-sm btn-outline-primary"
+                           title="Edit investigation">
+                            <i class="bi bi-pencil"></i>
                         </a>
                     </td>
 
                 </tr>
 
+                <!-- Empty state -->
+                <tr class="empty-state"
+                    th:if="${investigations == null or #lists.isEmpty(investigations)}">
 
-
-                <tr th:if="${investigations == null or #lists.isEmpty(investigations)}">
-                    <td colspan="12" class="empty-state">
+                    <td colspan="12" class="text-center py-4">
+                        <i class="bi bi-inbox fs-4 d-block mb-2"></i>
                         <strong>No investigations found</strong>
-                        Create a new investigation to get started.
+                        <div class="text-muted mt-1">
+                            Create a new investigation to get started.
+                        </div>
                     </td>
+
                 </tr>
 
                 </tbody>
@@ -182,109 +214,134 @@
 
 </main>
 
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
 <script>
 
-    // SEARCH FUNCTIONALITY
+/* =====================================================
+   INVESTIGATION SEARCH
+   ===================================================== */
 
-    const searchInput = document.getElementById('investigationSearch');
-    const searchColumn = document.getElementById('searchColumn');
-    const searchButton = document.getElementById('searchButton');
-    const clearButton = document.getElementById('clearButton');
+const searchInput = document.getElementById('investigationSearch');
+const searchColumn = document.getElementById('searchColumn');
+const searchButton = document.getElementById('searchButton');
+const clearButton = document.getElementById('clearButton');
 
-    function searchInvestigations() {
+function searchInvestigations() {
 
-        const query = searchInput.value.toLowerCase().trim();
-        const selectedColumn = searchColumn.value;
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedColumn = searchColumn.value;
 
-        const rows = document.querySelectorAll(
-            '#investigationsTable tbody tr'
-        );
+    const rows = document.querySelectorAll(
+        '#investigationsTable tbody tr'
+    );
 
-        rows.forEach(row => {
+    rows.forEach(row => {
 
-            if (row.querySelector('.empty-state')) return;
+        if (row.classList.contains('empty-state')) {
+            return;
+        }
 
-            let text;
+        let text;
 
-            if (selectedColumn === 'all') {
-                text = row.textContent.toLowerCase();
-            } else {
-                const cell = row.cells[Number(selectedColumn)];
-                text = cell ? cell.textContent.toLowerCase() : '';
-            }
+        if (selectedColumn === 'all') {
 
-            row.style.display = text.includes(query) ? '' : 'none';
+            text = row.textContent.toLowerCase();
 
-        });
+        } else {
+
+            const cell = row.cells[Number(selectedColumn)];
+
+            text = cell ? cell.textContent.toLowerCase() : '';
+
+        }
+
+        row.style.display = text.includes(query) ? '' : 'none';
+
+    });
+
+}
+
+searchButton.addEventListener('click', searchInvestigations);
+
+searchInput.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Enter') {
+        searchInvestigations();
     }
 
-    searchButton.addEventListener('click', searchInvestigations);
+});
 
-    searchInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-            searchInvestigations();
-        }
-    });
+clearButton.addEventListener('click', function() {
 
-    clearButton.addEventListener('click', function() {
-        searchInput.value = '';
-        searchColumn.value = 'all';
-        searchInvestigations();
-    });
+    searchInput.value = '';
+    searchColumn.value = 'all';
+
+    searchInvestigations();
+
+});
 
 
-    // RESIZABLE COLUMNS
+/* =====================================================
+   RESIZABLE TABLE COLUMNS
+   ===================================================== */
 
-    const table = document.getElementById('investigationsTable');
-    const columns = table.querySelectorAll('colgroup col');
-    const headers = table.querySelectorAll('thead th');
+const table = document.getElementById('investigationsTable');
 
-    headers.forEach((header, index) => {
+const columns = table.querySelectorAll('colgroup col');
+const headers = table.querySelectorAll('thead th');
 
-        const resizer = document.createElement('div');
-        resizer.classList.add('resizer');
+headers.forEach((header, index) => {
 
-        header.appendChild(resizer);
+    const resizer = document.createElement('div');
 
-        let startX;
-        let startWidth;
+    resizer.classList.add('resizer');
 
-        resizer.addEventListener('mousedown', function(e) {
+    header.appendChild(resizer);
 
-            startX = e.pageX;
-            startWidth = columns[index].getBoundingClientRect().width;
+    let startX;
+    let startWidth;
 
-            resizer.classList.add('active');
-            document.body.classList.add('resizing');
+    function resize(event) {
 
-            document.addEventListener('mousemove', resize);
-            document.addEventListener('mouseup', stopResize);
+        const newWidth = startWidth + (event.pageX - startX);
 
-            e.preventDefault();
-
-        });
-
-        function resize(e) {
-
-            const newWidth = startWidth + (e.pageX - startX);
-
-            if (newWidth >= 70) {
-                columns[index].style.width = newWidth + 'px';
-            }
-
+        if (newWidth >= 70) {
+            columns[index].style.width = newWidth + 'px';
         }
 
-        function stopResize() {
+    }
 
-            resizer.classList.remove('active');
-            document.body.classList.remove('resizing');
+    function stopResize() {
 
-            document.removeEventListener('mousemove', resize);
-            document.removeEventListener('mouseup', stopResize);
+        resizer.classList.remove('active');
+        document.body.classList.remove('resizing');
 
-        }
+        document.removeEventListener('mousemove', resize);
+        document.removeEventListener('mouseup', stopResize);
+
+    }
+
+    resizer.addEventListener('mousedown', function(event) {
+
+        startX = event.pageX;
+
+        startWidth = columns[index].getBoundingClientRect().width;
+
+        resizer.classList.add('active');
+        document.body.classList.add('resizing');
+
+        document.addEventListener('mousemove', resize);
+        document.addEventListener('mouseup', stopResize);
+
+        event.preventDefault();
 
     });
+
+});
 
 </script>
 

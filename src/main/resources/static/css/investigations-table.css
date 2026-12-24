@@ -1,0 +1,368 @@
+
+/* =========================================================
+   INVESTIGATIONS — TABLE AND TOOLBAR
+   Uses shared Fluent theme from reports-table.css
+   ========================================================= */
+
+/* Main panel */
+
+.page {
+    gap: 0;
+}
+
+.investigations-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.investigation-toolbar {
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-bottom: 1px solid #dce3e8;
+}
+
+.investigation-search,
+.investigation-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+    min-width: 0;
+}
+
+.investigation-search {
+    flex: 1 1 auto;
+}
+
+.investigation-actions {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+}
+
+/* Search input */
+
+.investigation-search input {
+    width: 195px;
+    height: 30px;
+    padding: 0 9px;
+    box-sizing: border-box;
+    border: 1px solid #b8c5d0;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263442;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    box-shadow: none;
+}
+
+.investigation-search input::placeholder {
+    color: #687783;
+    opacity: 1;
+}
+
+.investigation-search select {
+    width: 155px;
+    height: 30px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    border: 1px solid #b8c5d0;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263442;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    box-shadow: none;
+}
+
+.investigation-search input:focus,
+.investigation-search select:focus {
+    outline: none;
+    border-color: #3978d4;
+    box-shadow: 0 0 0 2px rgba(57, 120, 212, 0.10);
+}
+
+/* Search and Clear buttons */
+
+.investigation-search button,
+.investigation-search .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 11px;
+    box-sizing: border-box;
+    border: 1px solid #b8c5d0;
+    border-radius: 4px;
+    background: #f7f9fb;
+    color: #34495e;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.investigation-search button:hover,
+.investigation-search .btn:hover {
+    background: #eaf0f6;
+    border-color: #aebdca;
+    color: #263746;
+}
+
+/* Add Investigation button */
+
+.investigation-actions a,
+.investigation-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #3978d4;
+    border-radius: 4px;
+    background: #3978d4;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+.investigation-actions a:hover,
+.investigation-actions .btn:hover {
+    background: #2867bd;
+    border-color: #2867bd;
+    color: #ffffff;
+}
+
+/* =========================================================
+   TABLE SCROLL CONTAINER
+   ========================================================= */
+
+.investigations-table-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5de #f5f7f9;
+}
+
+.investigations-table-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.investigations-table-wrapper::-webkit-scrollbar-thumb {
+    background: #cbd5de;
+    border-radius: 5px;
+}
+
+.investigations-table-wrapper::-webkit-scrollbar-track {
+    background: #f5f7f9;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+#investigationsTable {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    color: #263442;
+}
+
+#investigationsTable th,
+#investigationsTable td {
+    box-sizing: border-box;
+    padding: 0 9px;
+    height: 32px;
+    border-right: 1px solid #d0d9e1;
+    border-bottom: 1px solid #dce3e9;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Header */
+
+#investigationsTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 34px;
+    background: #e2e8ee;
+    color: #263746;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    text-align: left;
+    border-bottom: 1px solid #b8c5d0;
+}
+
+/* Body */
+
+#investigationsTable tbody td {
+    height: 32px;
+    background: #ffffff;
+    color: #263442;
+    font-size: 11.5px;
+}
+
+#investigationsTable tbody tr:nth-child(even) td {
+    background: #f8fafb;
+}
+
+#investigationsTable tbody tr:hover td {
+    background: #edf4fb;
+}
+
+/* =========================================================
+   ACTIONS COLUMN — ALWAYS VISIBLE ON THE RIGHT
+   ========================================================= */
+
+#investigationsTable th:last-child,
+#investigationsTable td:last-child {
+    position: sticky;
+    right: 0;
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    text-align: center;
+    background: #ffffff;
+    border-left: 1px solid #d0d9e1;
+    border-right: none;
+}
+
+#investigationsTable thead th:last-child {
+    z-index: 12;
+    background: #dce5ed;
+}
+
+#investigationsTable tbody tr:nth-child(even) td:last-child {
+    background: #f8fafb;
+}
+
+#investigationsTable tbody tr:hover td:last-child {
+    background: #edf4fb;
+}
+
+/* Action link/button */
+
+#investigationsTable .btn,
+#investigationsTable .fx-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #3978a8;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+#investigationsTable .btn:hover,
+#investigationsTable .fx-edit-button:hover {
+    background: #eaf2fc;
+    border-color: #d4e3f5;
+    color: #245b9a;
+}
+
+/* Subject */
+
+#investigationsTable .subject-cell {
+    color: #263442;
+    font-weight: 500;
+}
+
+/* Resizable columns */
+
+#investigationsTable thead th {
+    position: sticky;
+}
+
+#investigationsTable .resizer {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 5px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+    z-index: 15;
+}
+
+#investigationsTable .resizer:hover,
+#investigationsTable .resizer.active {
+    background: #3978d4;
+    opacity: 0.65;
+}
+
+body.resizing {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+/* Empty state */
+
+#investigationsTable .empty-state td {
+    height: 120px;
+    padding: 25px;
+    color: #526271;
+    background: #ffffff;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .investigation-toolbar {
+        overflow-x: auto;
+    }
+
+    .investigations-table-wrapper {
+        overflow: auto;
+    }
+}

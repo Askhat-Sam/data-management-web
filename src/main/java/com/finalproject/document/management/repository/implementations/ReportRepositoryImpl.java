@@ -1,6 +1,7 @@
 package com.finalproject.document.management.repository.implementations;
 
 import com.finalproject.document.management.model.Report;
+import com.finalproject.document.management.model.SagMeetingReview;
 import com.finalproject.document.management.repository.interfaces.ReportRepository;
 
 import jakarta.persistence.EntityManager;
@@ -9,6 +10,7 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository
@@ -19,14 +21,26 @@ public class ReportRepositoryImpl implements ReportRepository {
     private EntityManager entityManager;
 
     @Override
+    @Transactional(readOnly = true)
     public List<Report> findAll() {
-        return entityManager.createQuery("""
-            SELECT DISTINCT r
-            FROM Report r
-            LEFT JOIN FETCH r.authorityNotifications
-            ORDER BY r.id ASC
-            """, Report.class)
+
+        long start = System.nanoTime();
+
+        List<Report> reports = entityManager.createQuery("""
+        SELECT r
+        FROM Report r
+        ORDER BY r.id ASC
+        """, Report.class)
                 .getResultList();
+
+        long elapsed = (System.nanoTime() - start) / 1_000_000;
+
+        System.out.println("Hibernate report query execution: "
+                + elapsed + " ms");
+
+        System.out.println("Reports retrieved: " + reports.size());
+
+        return reports;
     }
 
     @Override
@@ -48,13 +62,18 @@ public class ReportRepositoryImpl implements ReportRepository {
     @Override
     @Transactional(readOnly = true)
     public Report findById(Long id) {
+        return entityManager.find(Report.class, id);
+    }
+
+    @Override
+    public void delete(Long id) {
 
         Report report = entityManager.find(Report.class, id);
 
         if (report != null) {
-            report.getAuthorityNotifications().size();
+            entityManager.remove(report);
         }
-
-        return report;
     }
+
+
 }

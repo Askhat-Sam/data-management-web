@@ -1,0 +1,902 @@
+
+/* =========================================================
+   SAFETY MANAGEMENT — MODERN DATA GRID
+   Reference: modern audit-log / database table
+   ========================================================= */
+
+:root {
+    --grid-bg: #f7f9fa;
+    --grid-white: #ffffff;
+    --grid-border: #e1e6e9;
+    --grid-border-dark: #d5dce0;
+
+    --grid-text: #343b40;
+    --grid-muted: #7d878e;
+
+    --grid-blue: #3978d4;
+    --grid-blue-light: #edf4ff;
+
+    --grid-row-hover: #f1f6fb;
+    --grid-row-alt: #f8fafb;
+
+    --grid-shadow: 0 3px 12px rgba(35, 50, 65, 0.09);
+}
+
+/* ---------- Main container ---------- */
+
+.fx-grid-container {
+    position: relative;
+    width: 100%;
+    max-height: calc(100vh - 190px);
+
+    overflow: auto;
+
+    background: var(--grid-white);
+
+    border: 1px solid var(--grid-border);
+    border-radius: 9px;
+
+    isolation: isolate;
+}
+
+/* ---------- Toolbar ---------- */
+
+.fx-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    min-height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 14px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-bottom: 1px solid var(--grid-border);
+
+    box-shadow: 0 4px 12px rgba(30, 45, 60, 0.07);
+
+    gap: 12px;
+}
+
+/* Search controls */
+
+.fx-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Search input */
+
+.fx-search-box {
+    width: 220px;
+    height: 34px;
+
+    padding: 0 12px 0 32px;
+
+    background-color: #ffffff;
+    background-image: none;
+
+    border: 1px solid #dce2e6;
+    border-radius: 6px;
+
+    color: var(--grid-text);
+    font-size: 12px;
+
+    outline: none;
+
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.fx-search-box::placeholder {
+    color: #9aa3aa;
+}
+
+.fx-search-box:focus {
+    border-color: #8db3e8;
+    box-shadow: 0 0 0 2px rgba(57, 120, 212, 0.10);
+}
+
+/* Toolbar action group */
+
+.fx-action-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+/* Toolbar buttons */
+
+.fx-toolbar-button {
+    height: 32px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 0 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce2e6;
+    border-radius: 6px;
+
+    color: #515c64;
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.15s ease;
+}
+
+.fx-toolbar-button:hover {
+    background: #f5f8fa;
+    border-color: #bfcbd3;
+    color: #283d50;
+}
+
+/* Primary action */
+
+.fx-add-button {
+    height: 32px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 0 13px;
+
+    background: var(--grid-blue);
+
+    border: 1px solid var(--grid-blue);
+    border-radius: 6px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.fx-add-button:hover {
+    background: #2e67bd;
+    border-color: #2e67bd;
+    color: #ffffff;
+}
+
+/* ---------- Table ---------- */
+
+:is(#reportsTable, #investigationsTable) {
+    width: 100%;
+    min-width: 1150px;
+
+    margin: 0;
+    padding: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #ffffff;
+
+    color: var(--grid-text);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* ---------- Column headers ---------- */
+
+:is(#reportsTable, #investigationsTable) thead th {
+    position: sticky;
+    top: 66px;
+    z-index: 10;
+
+    height: 39px;
+
+    padding: 0 10px;
+
+    background: #f7f9fa;
+
+    color: #77828a;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+
+    text-align: left;
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    border-top: 1px solid #e5e9ec;
+    border-bottom: 1px solid #dce2e6;
+    border-right: 1px solid #e5e9ec;
+
+    box-shadow: 0 2px 5px rgba(30, 45, 60, 0.04);
+}
+
+:is(#reportsTable, #investigationsTable) thead th:first-child {
+    border-left: 1px solid #e5e9ec;
+    border-radius: 6px 0 0 6px;
+}
+
+:is(#reportsTable, #investigationsTable) thead th:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+/* ---------- Table body ---------- */
+
+:is(#reportsTable, #investigationsTable) tbody td {
+    height: 36px;
+
+    padding: 0 10px;
+
+    background: #ffffff;
+
+    color: #39434a;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    vertical-align: middle;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #e9edef;
+    border-right: 1px solid #edf0f2;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:is(#reportsTable, #investigationsTable) tbody td:first-child {
+    border-left: 1px solid #edf0f2;
+}
+
+/* Alternating rows */
+
+:is(#reportsTable, #investigationsTable) tbody tr:nth-child(even) td {
+    background: #f8fafb;
+}
+
+:is(#reportsTable, #investigationsTable) tbody tr:nth-child(odd) td {
+    background: #ffffff;
+}
+
+/* Hover */
+
+:is(#reportsTable, #investigationsTable) tbody tr:hover td {
+    background: #f0f5fa;
+}
+
+/* ---------- Selected row ---------- */
+
+:is(#reportsTable, #investigationsTable) tbody tr.selected-row td,
+:is(#reportsTable, #investigationsTable) tbody tr.selected-row:hover td {
+    background: #3978d4 !important;
+    color: #ffffff !important;
+    border-bottom-color: #2e67bd !important;
+}
+
+/* First cell indicator */
+:is(#reportsTable, #investigationsTable) tbody tr.selected-row td:first-child {
+    border-left: 3px solid #245b9a !important;
+    padding-left: 8px;
+}
+
+/* Links and icons */
+:is(#reportsTable, #investigationsTable) tbody tr.selected-row a,
+:is(#reportsTable, #investigationsTable) tbody tr.selected-row i {
+    color: #ffffff !important;
+}
+
+/* Sticky Actions column */
+#investigationsTable tbody tr.selected-row td:last-child,
+#investigationsTable tbody tr.selected-row:hover td:last-child {
+    background: #3978d4 !important;
+    color: #ffffff !important;
+}
+/* ---------- Links ---------- */
+
+:is(#reportsTable, #investigationsTable) a {
+    color: #477db7;
+    text-decoration: none;
+}
+
+:is(#reportsTable, #investigationsTable) a:hover {
+    color: #245b9a;
+    text-decoration: underline;
+}
+
+/* ---------- Action icons ---------- */
+
+:is(#reportsTable, #investigationsTable) .fx-actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 0 5px !important;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-edit-button,
+:is(#reportsTable, #investigationsTable) .fx-delete-button {
+    width: 25px;
+    height: 25px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    background: transparent;
+
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-edit-button {
+    color: #7c8991;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-edit-button:hover {
+    color: #3478c5;
+    background: #eaf2fc;
+    border-color: #d4e3f5;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-delete-button {
+    color: #929b9f;
+}
+
+:is(#reportsTable, #investigationsTable) .fx-delete-button:hover {
+    color: #d04d4d;
+    background: #fff0f0;
+    border-color: #f1dada;
+}
+
+/* ---------- Empty state ---------- */
+
+:is(#reportsTable, #investigationsTable) .empty-state {
+    height: 90px;
+    text-align: center;
+    color: #929ba1;
+    font-size: 12px;
+}
+
+/* ---------- Scrollbar ---------- */
+
+.fx-grid-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.fx-grid-container::-webkit-scrollbar-track {
+    background: #f5f7f8;
+}
+
+.fx-grid-container::-webkit-scrollbar-thumb {
+    background: #cbd3d8;
+    border: 2px solid #f5f7f8;
+    border-radius: 6px;
+}
+
+.fx-grid-container::-webkit-scrollbar-thumb:hover {
+    background: #aeb9c0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .fx-toolbar {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: 10px;
+    }
+
+    .fx-search-box {
+        width: 170px;
+    }
+
+    .fx-action-controls {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+/* ---------- Column headers ---------- */
+
+:is(#reportsTable, #investigationsTable) thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    height: 39px;
+    padding: 0 10px;
+
+    background: #f7f9fa;
+
+    color: #77828a;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    border-top: none;
+    border-bottom: 1px solid #dce2e6;
+    border-right: 1px solid #e5e9ec;
+
+    box-shadow: 0 2px 5px rgba(30, 45, 60, 0.04);
+}
+
+:is(#reportsTable, #investigationsTable) thead th:first-child {
+    border-left: none;
+    border-radius: 0;
+}
+
+:is(#reportsTable, #investigationsTable) thead th:last-child {
+    border-radius: 0;
+}
+
+/* =========================================================
+   COMPACT TOOLBAR
+   ========================================================= */
+
+.fx-toolbar {
+    flex: 0 0 46px;
+
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 11px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--grid-border);
+
+    gap: 10px;
+}
+
+/* Search and count */
+
+.fx-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.fx-search-box {
+    width: 190px;
+    height: 29px;
+
+    padding: 0 10px;
+
+    border: 1px solid #dce2e6;
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    color: var(--grid-text);
+    font-size: 11px;
+
+    outline: none;
+}
+
+.fx-search-box:focus {
+    border-color: #8db3e8;
+    box-shadow: 0 0 0 2px rgba(57, 120, 212, 0.08);
+}
+
+/* Search column dropdown */
+
+.fx-column-select {
+    height: 29px;
+    max-width: 135px;
+
+    padding: 0 8px;
+
+    border: 1px solid #dce2e6;
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    color: #515c64;
+    font-size: 11px;
+}
+
+/* Record count */
+
+.fx-record-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    white-space: nowrap;
+
+    color: #89939a;
+    font-size: 10px;
+}
+
+.fx-record-count strong {
+    color: #3978d4;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* Toolbar actions */
+
+.fx-action-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.fx-toolbar-button {
+    height: 29px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 0 8px;
+
+    background: #ffffff;
+    border: 1px solid #dce2e6;
+    border-radius: 4px;
+
+    color: #515c64;
+    font-size: 10px;
+
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.fx-toolbar-button:hover {
+    background: #f5f8fa;
+    border-color: #bfcbd3;
+}
+
+.fx-add-button {
+    height: 29px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 0 10px;
+
+    background: var(--grid-blue);
+    border: 1px solid var(--grid-blue);
+    border-radius: 4px;
+
+    color: #ffffff;
+    font-size: 10px;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.fx-add-button:hover {
+    background: #2e67bd;
+    color: #ffffff;
+}
+
+/* =========================================================
+   TABLE SCROLL CONTAINER
+   ========================================================= */
+
+.fx-grid-container {
+    position: relative;
+
+    flex: 1 1 auto;
+    min-height: 0;
+
+    width: 100%;
+
+    overflow: auto;
+
+    background: #ffffff;
+
+    border: none;
+    border-radius: 0;
+
+    isolation: isolate;
+}
+
+/* Table header stays fixed while rows scroll */
+
+:is(#reportsTable, #investigationsTable) thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    height: 34px;
+    padding: 0 9px;
+
+    background: #f1f4f6;
+
+    color: #687780;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    border-top: none;
+    border-bottom: 1px solid #dce2e6;
+    border-right: 1px solid #e5e9ec;
+
+    box-shadow: 0 1px 3px rgba(30, 45, 60, 0.05);
+}
+
+:is(#reportsTable, #investigationsTable) tbody td {
+    height: 30px;
+    padding: 0 9px;
+
+    background: #ffffff;
+    color: #39434a;
+
+    font-size: 10.5px;
+    font-weight: 400;
+
+    vertical-align: middle;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #e9edef;
+    border-right: 1px solid #edf0f2;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   HIGHER CONTRAST – REPORTS TABLE
+   ========================================================= */
+
+/* Table header */
+:is(#reportsTable, #investigationsTable) thead th {
+    background: #e2e8ee;
+    color: #263746;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    border-bottom: 1px solid #b8c5d0;
+    border-right: 1px solid #d0d9e1;
+}
+
+/* Table body */
+:is(#reportsTable, #investigationsTable) tbody td {
+    color: #263442;
+    font-size: 10.5px;
+    font-weight: 450;
+    border-bottom: 1px solid #dce3e9;
+}
+
+/* Stronger hover contrast */
+:is(#reportsTable, #investigationsTable) tbody tr:hover {
+    background: #edf4fb;
+}
+
+/* Main page text */
+.page {
+    color: #263442;
+}
+
+/* Page heading */
+.page-heading h3 {
+    color: #263746;
+    font-weight: 650;
+}
+
+.page-heading .subtitle {
+    color: #596875;
+}
+
+/* Search controls */
+.fx-search-box,
+.fx-column-select {
+    color: #263442;
+    border-color: #b8c5d0;
+}
+
+.fx-search-box::placeholder {
+    color: #687783;
+    opacity: 1;
+}
+
+/* Record count */
+.fx-record-count {
+    color: #526271;
+}
+
+.fx-record-count strong {
+    color: #175da8;
+    font-weight: 700;
+}
+
+/* Toolbar buttons */
+.fx-toolbar button,
+.fx-toolbar a {
+    font-weight: 600;
+}
+
+/* Table links and action buttons */
+:is(#reportsTable, #investigationsTable) a {
+    color: #175da8;
+}
+
+/* Empty state */
+.fx-empty-state {
+    color: #526271;
+}
+
+/* Slightly larger, more readable typography */
+
+:is(#reportsTable, #investigationsTable) thead th {
+    font-size: 11.5px;
+}
+
+:is(#reportsTable, #investigationsTable) tbody td {
+    font-size: 11.5px;
+    line-height: 1.35;
+}
+
+.fx-search-box,
+.fx-column-select {
+    font-size: 11.5px;
+}
+
+.fx-record-count {
+    font-size: 11px;
+}
+
+.fx-toolbar button,
+.fx-toolbar a {
+    font-size: 11.5px;
+}
+
+.fx-empty-state {
+    font-size: 12px;
+}
+/* =========================================================
+   INVESTIGATIONS — TABLE ADJUSTMENTS
+   ========================================================= */
+
+.investigations-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.investigations-panel .fx-toolbar {
+    flex: 0 0 46px;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.investigations-panel .fx-search-controls {
+    min-width: 0;
+    gap: 7px;
+}
+
+.investigations-panel .fx-action-controls {
+    flex: 0 0 auto;
+}
+
+/* Table scrolling */
+
+.investigations-panel .fx-grid-container {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+    border: none;
+    border-radius: 0;
+}
+
+/* Investigation table */
+
+#investigationsTable {
+    width: 100%;
+    min-width: 1520px;
+    margin: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Actions column — sticky on the right */
+
+#investigationsTable th:last-child,
+#investigationsTable td:last-child {
+    position: sticky;
+    right: 0;
+    width: 75px;
+    min-width: 75px;
+    max-width: 75px;
+    text-align: center;
+    border-left: 1px solid #cbd5de;
+    border-right: none;
+    background: #ffffff;
+}
+
+#investigationsTable thead th:last-child {
+    z-index: 12;
+    background: #d5e0e9;
+}
+
+#investigationsTable tbody tr:nth-child(even) td:last-child {
+    background: #f8fafb;
+}
+
+#investigationsTable tbody tr:hover td:last-child {
+    background: #edf4fb;
+}
+
+#investigationsTable .fx-actions-cell {
+    text-align: center;
+    padding: 0 5px;
+}
+
+#investigationsTable .fx-edit-button {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    color: #3978a8;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+#investigationsTable .fx-edit-button:hover {
+    background: #eaf2fc;
+    color: #245b9a;
+}

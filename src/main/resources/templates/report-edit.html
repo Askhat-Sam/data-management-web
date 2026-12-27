@@ -93,9 +93,16 @@
           </div>
 
           <div class="form-group">
-            <label>Report Status</label>
-            <input type="text" th:field="*{reportStatus}">
+            <label>Report status</label>
+            <select th:field="*{reportStatus}">
+              <option value="">-- Select report status --</option>
+              <option th:each="status : ${reportStatuses}"
+                      th:value="${status.name()}"
+                      th:text="${status.description}">
+              </option>
+            </select>
           </div>
+
 
           <div class="form-group full-width">
             <label>Subject</label>
@@ -114,7 +121,13 @@
 
           <div class="form-group">
             <label>Kind of Report</label>
-            <input type="text" th:field="*{kindOfReport}">
+            <select th:field="*{kindOfReport}">
+              <option value="">-- Select report type --</option>
+              <option th:each="type : ${reportTypes}"
+                      th:value="${type.name()}"
+                      th:text="${type.description}">
+              </option>
+            </select>
           </div>
 
           <div class="form-group">
@@ -128,7 +141,7 @@
           </div>
 
           <div class="form-group">
-            <label>Responsible Department</label>
+            <label>Responsible</label>
             <input type="text" th:field="*{responsible}">
           </div>
 
@@ -271,7 +284,33 @@
 
         <div class="form-grid">
 
+          <div class="form-group full-width">
+            <label>Investigation ID</label>
 
+            <div class="investigation-row">
+
+              <input type="text"
+                     th:field="*{investigationId}"
+                     readonly
+                     class="investigation-id-input">
+
+              <button type="button"
+                      class="button button-primary"
+                      th:if="${report.investigationId == null}"
+                      th:onclick="|openInvestigationModal(${report.id})|">
+                <i class="bi bi-plus-circle"></i> Create Investigation
+              </button>
+
+              <button type="button"
+                      class="button"
+                      disabled
+                      th:if="${report.investigationId != null}"
+                      title="This report is already linked to an investigation">
+                <i class="bi bi-check-circle"></i> Already linked
+              </button>
+
+            </div>
+          </div>
 
           <div class="form-group full-width">
             <label>Root Cause</label>
@@ -578,11 +617,101 @@
     </div>
   </div>
 
+  <!-- ADD INVESTIGATION MODAL -->
+  <div id="investigationModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+        <h3 id="investigationModalTitle">Add investigation</h3>
+        <button type="button"
+                                                                         class="modal-close"
+                                                                         onclick="closeInvestigationModal()">
+        &times;
+      </button>
+      </div>
+
+      <form id="investigationForm"
+            th:action="@{/investigations/save}"
+            method="post">
+
+        <!-- Associated Report ID -->
+        <input type="hidden"
+               name="report.id"
+               id="investigationReportId">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Investigation Stage</label>
+            <select name="investigationStage"
+                    id="investigationStage"
+                    required>
+              <option value="">-- Select Stage --</option>
+              <option value="Initial">Initial</option>
+              <option value="Investigation">Investigation</option>
+              <option value="Review">Review</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Responsible</label>
+            <input type="text"
+                   name="responsible"
+                   id="investigationResponsible"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>Closure Date</label>
+            <input type="date"
+                   name="closureDate"
+                   id="investigationClosureDate">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button type="button"
+                  class="button button-secondary"
+                  onclick="closeInvestigationModal()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="button button-primary">
+            Save Investigation
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
 
 
 </main>
 
 <script>
+
+function openInvestigationModal(reportId) {
+
+    document.getElementById("investigationForm").reset();
+
+    document.getElementById("investigationReportId").value = reportId;
+
+    document.getElementById("investigationModalTitle").textContent =
+        "Add Investigation";
+
+    document.getElementById("investigationModal").classList.add("active");
+}
+
+function closeInvestigationModal() {
+    document.getElementById("investigationModal").classList.remove("active");
+}
 
 // Open modal for adding a new SAG review
 function openSAGMEReviewModal() {

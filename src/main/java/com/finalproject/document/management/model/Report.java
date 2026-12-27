@@ -28,6 +28,7 @@ public class Report {
     @Column(name = "report_date")
     private LocalDate reportDate;
 
+    @Column(name = "subject")
     private String subject;
 
     @Column(name = "aircraft_registration")
@@ -46,6 +47,7 @@ public class Report {
     @Column(name = "report_text")
     private String reportText;
 
+    @Column(name="responsible")
     private String responsible;
 
     @Column(name = "airport_of_occurrence")
@@ -91,4 +93,5 @@ public class Report {
     @OneToMany(mappedBy = "report", fetch = FetchType.LAZY)
     @ToString.Exclude
     private List<SagMeetingReview> sagMeetingReviews = new ArrayList<>();
+
 }

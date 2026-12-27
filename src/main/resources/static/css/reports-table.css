@@ -195,7 +195,7 @@
     color: var(--grid-text);
 
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* ---------- Column headers ---------- */
@@ -347,7 +347,7 @@
 
     background: transparent;
 
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
     text-decoration: none;
 }
@@ -899,4 +899,43 @@
 #investigationsTable .fx-edit-button:hover {
     background: #eaf2fc;
     color: #245b9a;
+}
+
+/* =========================================================
+   FINAL FONT SIZE OVERRIDE — TOOLBAR AND TABLE
+   ========================================================= */
+
+/* Toolbar search input */
+.fx-toolbar .fx-search-box {
+    font-size: 13px !important;
+}
+
+/* Search column dropdown */
+.fx-toolbar .fx-column-select {
+    font-size: 13px !important;
+}
+
+/* Record count */
+.fx-toolbar .fx-record-count {
+    font-size: 13px !important;
+}
+
+.fx-toolbar .fx-record-count strong {
+    font-size: 13px !important;
+}
+
+/* Filter, Columns, Export buttons */
+.fx-toolbar .fx-toolbar-button {
+    font-size: 13px !important;
+}
+
+/* Create New button */
+.fx-toolbar .fx-add-button {
+    font-size: 13px !important;
+}
+
+/* Table headers and cells */
+:is(#reportsTable, #investigationsTable) thead th,
+:is(#reportsTable, #investigationsTable) tbody td {
+    font-size: 13px !important;
 }

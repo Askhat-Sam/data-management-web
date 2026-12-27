@@ -6,11 +6,14 @@ import com.finalproject.document.management.repository.interfaces.InvestigationR
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
+
 @Transactional
-@Repository
+    @Repository
 public class InvestigationRepositoryImpl implements InvestigationRepository {
     @PersistenceContext
     private EntityManager entityManager;
@@ -27,18 +30,38 @@ public class InvestigationRepositoryImpl implements InvestigationRepository {
                 .getResultList();
     }
 
-    @Override
-    public Investigation save(Investigation investigation) {
-        return null;
-    }
+        @Override
+        public Investigation save(Investigation investigation) {
 
+            entityManager.persist(investigation);
+
+            return investigation;
+        }
     @Override
     public Investigation update(Investigation investigation) {
-        return null;
+        return entityManager.merge(investigation);
     }
 
     @Override
     public Investigation findById(Long id) {
-        return null;
+        return entityManager.find(Investigation.class, id);
     }
+
+    @Override
+    public Optional<Investigation> findByIdWithReport(Long id) {
+
+        List<Investigation> results = entityManager
+                .createQuery("""
+                    SELECT i
+                    FROM Investigation i
+                    JOIN FETCH i.report
+                    WHERE i.id = :id
+                    """, Investigation.class)
+                .setParameter("id", id)
+                .getResultList();
+
+        return results.stream().findFirst();
+    }
+
+
 }

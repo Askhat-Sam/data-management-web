@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Safety Report</title>
+  <link rel="stylesheet" th:href="@{/css/fluent-theme.css}">
+  <link rel="stylesheet" th:href="@{/css/edit-report.css}">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+<!-- Shared sidebar -->
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="page">
+
+  <!-- Page-specific header -->
+  <div th:replace="~{fragments/page-header :: pageHeader(
+            'Edit investigation',
+            'Review and update investigation information, safety assessment and follow-up'
+        )}"></div>
+
+  <form th:action="@{/investigations/update}"
+        th:object="${investigation}"
+        method="post">
+
+    <div class="edit-card">
+
+      <!-- Horizontal tabs -->
+      <div class="tab-bar">
+        <button type="button"
+                class="tab-button active"
+                data-tab="investigation-details">
+          Investigation Details
+        </button>
+
+        <button type="button"
+                class="tab-button"
+                data-tab="investigation-recommendation">
+          Recommendations
+        </button>
+
+        <button type="button"
+                class="tab-button"
+                data-tab="follow-up">
+          Follow-up
+        </button>
+      </div>
+
+      <!-- TAB 1: INVESTIGATION DETAILS -->
+      <div id="investigation-details" class="tab-content active">
+
+        <h4 class="section-title">Investigation information</h4>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>ID</label>
+            <input type="text" th:field="*{id}" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Report ID</label>
+            <input type="text" th:field="*{report.reportId}" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Report Date</label>
+            <input type="date" th:field="*{report.reportDate}" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Investigation stage</label>
+            <select th:field="*{investigationStage}">
+              <option value="">-- Select investigation stage--</option>
+              <option th:each="stage : ${investigationStages}"
+                      th:value="${stage.name()}"
+                      th:text="${stage.description}">
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Subject</label>
+            <input type="text" th:field="*{report.subject}" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Responsible</label>
+            <input type="text" th:field="*{report.responsible}">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SAFETY ASSESSMENT -->
+      <div id="safety-assessment" class="tab-content">
+
+        <h4 class="section-title">Recommendations</h4>
+
+        <div class="form-grid">
+
+        </div>
+      </div>
+
+      <!-- Save / Cancel -->
+      <div class="form-actions">
+        <a th:href="@{/investigations}" class="button button-secondary">
+          Cancel
+        </a>
+
+        <button type="submit" class="button button-primary">
+          Save Changes
+        </button>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- AUTHORITY NOTIFICATION MODAL -->
+  <div id="notificationModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+        <h3 id="notificationModalTitle">Add Authority Notification</h3>
+        <button type="button"
+                class="modal-close"
+                onclick="closeNotificationModal()">
+          &times;
+        </button>
+      </div>
+
+      <form id="notificationForm"
+            th:action="@{/authority-notifications/save}"
+            method="post">
+
+        <input type="hidden" name="id" id="notificationId">
+
+        <input type="hidden"
+               name="reportId"
+               th:value="${investigation.report.id}">
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label>Authority</label>
+            <select name="authorityDescription" id="notificationAuthority" required>
+
+              <option value="">-- Select Authority --</option>
+
+              <option value="IAA">IAA</option>
+              <option value="EASA">EASA</option>
+              <option value="AAK">AAK</option>
+              <option value="NIA">NIA</option>
+              <option value="CAA">CAA</option>
+              <option value="Other">Other</option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Notification Date</label>
+            <input type="date"
+                   name="date"
+                   id="notificationDate">
+          </div>
+
+          <div class="form-group">
+            <label>Reference Number</label>
+            <input type="text"
+                   name="reference"
+                   id="notificationReference">
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select name="status" id="notificationStatus">
+              <option value="">-- Select Status --</option>
+              <option value="Draft">Draft</option>
+              <option value="Sent">Sent</option>
+              <option value="Acknowledged">Acknowledged</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Remark</label>
+            <textarea name="remark"
+                      id="notificationRemark"
+                      rows="3"></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button"
+                  class="button button-secondary"
+                  onclick="closeNotificationModal()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="button button-primary">
+            Save Notification
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+
+</main>
+
+<script>
+
+
+
+
+
+
+// Close modal
+function closeSAGMEReviewModal() {
+
+    document.getElementById('sagReviewModal').classList.remove('active');
+}
+
+
+// Delete SAG review
+function deleteSAGMEReview(id) {
+
+    if (!confirm('Are you sure you want to delete this SAG ME review?')) {
+        return;
+    }
+
+    const reportId = document.querySelector(
+        '#sagReviewForm [name="reportId"]'
+    ).value;
+
+    window.location.href =
+        '/sag-reviews/delete/' + id + '?reportId=' + reportId;
+}
+
+function openNotificationModal() {
+
+    document.getElementById('notificationForm').reset();
+    document.getElementById('notificationId').value = '';
+
+    document.getElementById('notificationModalTitle').textContent =
+        'Add Authority Notification';
+
+    document.getElementById('notificationModal').classList.add('active');
+}
+
+function editNotification(id, authorityId, date, reference, status, remark) {
+
+    document.getElementById('notificationId').value = id;
+    document.getElementById('notificationAuthority').value = authorityId;
+    document.getElementById('notificationDate').value = date || '';
+    document.getElementById('notificationReference').value = reference || '';
+    document.getElementById('notificationStatus').value = status || '';
+    document.getElementById('notificationRemark').value = remark || '';
+
+    document.getElementById('notificationModalTitle').textContent =
+        'Edit Authority Notification';
+
+    document.getElementById('notificationModal').classList.add('active');
+}
+
+function closeNotificationModal() {
+    document.getElementById('notificationModal').classList.remove('active');
+}
+
+function deleteNotification(id) {
+
+    if (!confirm('Are you sure you want to delete this notification?')) {
+        return;
+    }
+
+    window.location.href = '/authority-notifications/delete/' + id
+        + '?reportId=' + document.querySelector('[name="id"]').value;
+}
+
+    // Switch between horizontal tabs
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function () {
+
+            const targetTab = this.dataset.tab;
+
+            tabButtons.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            this.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Close other navigation dropdowns when opening a new one
+    const dropdowns = document.querySelectorAll('.nav-dropdown');
+
+    dropdowns.forEach(dropdown => {
+        dropdown.addEventListener('toggle', function () {
+            if (this.open) {
+                dropdowns.forEach(other => {
+                    if (other !== this) {
+                        other.open = false;
+                    }
+                });
+            }
+        });
+    });
+
+    // Close navigation dropdowns when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.main-nav')) {
+            dropdowns.forEach(dropdown => dropdown.open = false);
+        }
+    });
+</script>
+
+</body>
+</html>

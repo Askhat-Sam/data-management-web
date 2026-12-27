@@ -156,13 +156,14 @@ public class ReportController {
         model.addAttribute("authorityNotifications", authorityNotifications);
         model.addAttribute("sagReviews", sagReviews);
         model.addAttribute("sagStatuses", SagStatus.values());
+        model.addAttribute("reportStatuses", ReportStatus.values());
+        model.addAttribute("reportTypes", ReportType.values());
 
         return "report-edit";
     }
 
     @PostMapping("delete/{id}")
     public String deleteReport(@PathVariable Long id){
-
         reportRepository.delete(id);
         return "redirect:/reports";
     }

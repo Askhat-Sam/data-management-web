@@ -453,6 +453,35 @@ searchColumn.addEventListener('change', searchReports);
 
     });
 
+
+    /* =====================================================
+   OPEN REPORT EDIT PAGE ON ROW DOUBLE-CLICK
+   ===================================================== */
+
+tableRows.forEach(row => {
+
+    if (row.querySelector('.fx-empty-state')) {
+        return;
+    }
+
+    row.addEventListener('dblclick', function(event) {
+
+        // Ignore double-clicks on links, buttons or forms
+        if (event.target.closest('a, button, form')) {
+            return;
+        }
+
+        // Get the Report database ID from the first column
+        const reportId = this.cells[0].textContent.trim();
+
+        if (reportId) {
+            window.location.href = `/reports/edit/${reportId}`;
+        }
+
+    });
+
+});
+
 </script>
 
 </body>

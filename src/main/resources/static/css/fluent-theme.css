@@ -280,3 +280,40 @@ textarea::placeholder {
         padding: 12px;
     }
 }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.investigation-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.investigation-id-input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+}
+
+.investigation-row .button {
+    height: 40px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    flex-shrink: 0;
+}

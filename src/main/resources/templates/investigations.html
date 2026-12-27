@@ -159,16 +159,16 @@
                     <td th:text="${investigation.report.authorityNotifications}"></td>
 
                     <!-- Investigation Stage -->
-                    <td th:text="${investigation.investigationStage}"></td>
+                    <td th:text="${investigation.investigationStage != null ? investigation.investigationStage : '-'}"></td>
 
                     <!-- Days Open -->
                     <td th:text="${investigation.report.reportDate == null ? '-' :
-                        T(java.time.temporal.ChronoUnit).DAYS.between(
-                            investigation.report.reportDate,
-                            investigation.closureDate != null ?
-                                investigation.closureDate.toLocalDate() :
-                                T(java.time.LocalDate).now()
-                        )}">
+                            T(java.time.temporal.ChronoUnit).DAYS.between(
+                                investigation.report.reportDate,
+                                investigation.closureDate != null ?
+                                    investigation.closureDate :
+                                    T(java.time.LocalDate).now()
+                            )}">
                     </td>
 
                     <!-- Responsible -->
@@ -176,7 +176,7 @@
 
                     <!-- Closure Date -->
                     <td th:text="${investigation.closureDate != null ?
-                        #dates.format(investigation.closureDate, 'dd-MMM-yyyy') : '-'}">
+                         #temporals.format(investigation.closureDate, 'dd-MMM-yyyy') : '-'}">
                     </td>
 
                     <!-- Actions -->

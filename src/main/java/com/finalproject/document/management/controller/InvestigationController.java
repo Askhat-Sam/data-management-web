@@ -109,13 +109,14 @@ public class InvestigationController {
     public String editInvestigation(@PathVariable Long id, Model model) {
 
         Investigation investigation = investigationRepository
-                .findByIdWithReport(id)
+                .findByIdWithRecommendations(id)
                 .orElseThrow(() -> new RuntimeException(
                         "Investigation not found: " + id
                 ));
 
         model.addAttribute("investigation", investigation);
         model.addAttribute("investigationStages", InvestigationStage.values());
+        model.addAttribute("recommendations", investigation.getRecommendationList());
 
         return "investigation-edit";
     }

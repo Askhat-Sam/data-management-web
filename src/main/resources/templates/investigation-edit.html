@@ -96,14 +96,82 @@
         </div>
       </div>
 
-      <!-- TAB 2: SAFETY ASSESSMENT -->
-      <div id="safety-assessment" class="tab-content">
+      <!-- TAB 2: RECOMMENDATION-->
+      <div id="investigation-recommendation" class="tab-content">
 
-        <h4 class="section-title">Recommendations</h4>
+        <div class="section-heading">
+          <h4 class="section-title">Recommendations</h4>
 
-        <div class="form-grid">
-
+          <button type="button"
+                  class="button button-primary"
+                  onclick="openRecommendationModal()">
+            + Add recommendation
+          </button>
         </div>
+
+        <div class="table-wrapper">
+          <table id="recommendationTable">
+
+            <thead>
+            <tr>
+              <th>#</th>
+              <th>Responsible department</th>
+              <th>Responsible staff</th>
+              <th>Status</th>
+              <th>Closure date</th>
+              <th>Report description</th>
+              <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="recommendation : ${recommendations}">
+
+              <td th:text="${recommendation.recommendationNumber}"></td>
+
+              <td th:text="${recommendation.responsibleDepartment}"></td>
+
+              <td th:text="${recommendation.responsibleStaff}"></td>
+
+              <td th:text="${recommendation.status ?: '-'}"></td>
+
+              <td th:text="${recommendation.closureDate ?: '-'}"></td>
+              <td th:text="${recommendation.recommendationDescription ?: '-'}"></td>
+
+              <td>
+                <button type="button"
+                        class="edit-button"
+                        th:attr="onclick=|editRecommendation(
+                          ${recommendation.id},
+                          '${recommendation.recommendationNumber}',
+                          '${recommendation.responsibleDepartment}',
+                          '${recommendation.responsibleStaff}',
+                          '${recommendation.status}',
+                          '${recommendation.closureDate}',
+                          '${recommendation.recommendationDescription}'
+                      )|">
+                  Edit
+                </button>
+
+                <button type="button"
+                        class="delete-button"
+                        th:attr="onclick=|deleteRecommendation(${recommendation.id})|">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(recommendations)}">
+              <td colspan="7" class="empty-state">
+                No recommendations recorded.
+              </td>
+            </tr>
+
+            </tbody>
+          </table>
+        </div>
+
       </div>
 
       <!-- Save / Cancel -->
@@ -120,92 +188,97 @@
     </div>
   </form>
 
-  <!-- AUTHORITY NOTIFICATION MODAL -->
-  <div id="notificationModal" class="modal-overlay">
+
+  <!-- ADD RECOMMENDATION MODAL -->
+  <div id="recommendationModal" class="modal-overlay">
 
     <div class="modal-card">
 
       <div class="modal-header">
-        <h3 id="notificationModalTitle">Add Authority Notification</h3>
+        <h3 id="recommendationModalTitle">Add Recommendation</h3>
+
         <button type="button"
                 class="modal-close"
-                onclick="closeNotificationModal()">
+                onclick="closeRecommendationModal()">
           &times;
         </button>
       </div>
 
-      <form id="notificationForm"
-            th:action="@{/authority-notifications/save}"
+      <form id="recommendationForm"
+            th:action="@{/recommendations/save}"
             method="post">
 
-        <input type="hidden" name="id" id="notificationId">
+        <input type="hidden"
+               name="id"
+               id="recommendationId">
 
         <input type="hidden"
-               name="reportId"
-               th:value="${investigation.report.id}">
+               name="investigationId"
+               th:value="${investigation.id}">
 
         <div class="form-grid">
 
-          <div class="form-group full-width">
-            <label>Authority</label>
-            <select name="authorityDescription" id="notificationAuthority" required>
-
-              <option value="">-- Select Authority --</option>
-
-              <option value="IAA">IAA</option>
-              <option value="EASA">EASA</option>
-              <option value="AAK">AAK</option>
-              <option value="NIA">NIA</option>
-              <option value="CAA">CAA</option>
-              <option value="Other">Other</option>
-
-            </select>
-          </div>
-
           <div class="form-group">
-            <label>Notification Date</label>
-            <input type="date"
-                   name="date"
-                   id="notificationDate">
-          </div>
-
-          <div class="form-group">
-            <label>Reference Number</label>
+            <label>Recommendation Number</label>
             <input type="text"
-                   name="reference"
-                   id="notificationReference">
+                   name="recommendationNumber"
+                   id="recommendationNumber"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>Responsible Department</label>
+            <input type="text"
+                   name="responsibleDepartment"
+                   id="responsibleDepartment">
+          </div>
+
+          <div class="form-group">
+            <label>Responsible Staff</label>
+            <input type="text"
+                   name="responsibleStaff"
+                   id="responsibleStaff">
           </div>
 
           <div class="form-group">
             <label>Status</label>
-            <select name="status" id="notificationStatus">
+            <select name="status" id="recommendationStatus">
               <option value="">-- Select Status --</option>
-              <option value="Draft">Draft</option>
-              <option value="Sent">Sent</option>
-              <option value="Acknowledged">Acknowledged</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Closed">Closed</option>
             </select>
           </div>
 
+          <div class="form-group">
+            <label>Closure Date</label>
+            <input type="date"
+                   name="closureDate"
+                   id="recommendationClosureDate">
+          </div>
+
           <div class="form-group full-width">
-            <label>Remark</label>
-            <textarea name="remark"
-                      id="notificationRemark"
-                      rows="3"></textarea>
+            <label>Recommendation Description</label>
+            <textarea name="recommendationDescription"
+                      id="recommendationDescription"
+                      rows="4"></textarea>
           </div>
 
         </div>
 
         <div class="form-actions">
+
           <button type="button"
                   class="button button-secondary"
-                  onclick="closeNotificationModal()">
+                  onclick="closeRecommendationModal()">
             Cancel
           </button>
 
           <button type="submit"
                   class="button button-primary">
-            Save Notification
+            Save Recommendation
           </button>
+
         </div>
 
       </form>
@@ -214,115 +287,120 @@
   </div>
 
 
+
 </main>
 
 <script>
 
+/* =========================================================
+   INVESTIGATION EDIT PAGE
+   ========================================================= */
 
 
+/* ---------------------------------------------------------
+   1. TAB NAVIGATION
+   --------------------------------------------------------- */
 
+document.addEventListener('DOMContentLoaded', function () {
 
-
-// Close modal
-function closeSAGMEReviewModal() {
-
-    document.getElementById('sagReviewModal').classList.remove('active');
-}
-
-
-// Delete SAG review
-function deleteSAGMEReview(id) {
-
-    if (!confirm('Are you sure you want to delete this SAG ME review?')) {
-        return;
-    }
-
-    const reportId = document.querySelector(
-        '#sagReviewForm [name="reportId"]'
-    ).value;
-
-    window.location.href =
-        '/sag-reviews/delete/' + id + '?reportId=' + reportId;
-}
-
-function openNotificationModal() {
-
-    document.getElementById('notificationForm').reset();
-    document.getElementById('notificationId').value = '';
-
-    document.getElementById('notificationModalTitle').textContent =
-        'Add Authority Notification';
-
-    document.getElementById('notificationModal').classList.add('active');
-}
-
-function editNotification(id, authorityId, date, reference, status, remark) {
-
-    document.getElementById('notificationId').value = id;
-    document.getElementById('notificationAuthority').value = authorityId;
-    document.getElementById('notificationDate').value = date || '';
-    document.getElementById('notificationReference').value = reference || '';
-    document.getElementById('notificationStatus').value = status || '';
-    document.getElementById('notificationRemark').value = remark || '';
-
-    document.getElementById('notificationModalTitle').textContent =
-        'Edit Authority Notification';
-
-    document.getElementById('notificationModal').classList.add('active');
-}
-
-function closeNotificationModal() {
-    document.getElementById('notificationModal').classList.remove('active');
-}
-
-function deleteNotification(id) {
-
-    if (!confirm('Are you sure you want to delete this notification?')) {
-        return;
-    }
-
-    window.location.href = '/authority-notifications/delete/' + id
-        + '?reportId=' + document.querySelector('[name="id"]').value;
-}
-
-    // Switch between horizontal tabs
     const tabButtons = document.querySelectorAll('.tab-button');
     const tabContents = document.querySelectorAll('.tab-content');
 
     tabButtons.forEach(button => {
+
         button.addEventListener('click', function () {
 
             const targetTab = this.dataset.tab;
+            const targetContent = document.getElementById(targetTab);
+
+            if (!targetContent) return;
 
             tabButtons.forEach(tab => tab.classList.remove('active'));
-            tabContents.forEach(content => content.classList.remove('active'));
+            tabContents.forEach(tab => tab.classList.remove('active'));
 
             this.classList.add('active');
-            document.getElementById(targetTab).classList.add('active');
+            targetContent.classList.add('active');
         });
     });
 
-    // Close other navigation dropdowns when opening a new one
-    const dropdowns = document.querySelectorAll('.nav-dropdown');
+});
 
-    dropdowns.forEach(dropdown => {
-        dropdown.addEventListener('toggle', function () {
-            if (this.open) {
-                dropdowns.forEach(other => {
-                    if (other !== this) {
-                        other.open = false;
-                    }
-                });
-            }
-        });
-    });
+function openRecommendationModal() {
 
-    // Close navigation dropdowns when clicking outside
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('.main-nav')) {
-            dropdowns.forEach(dropdown => dropdown.open = false);
-        }
-    });
+    const form = document.getElementById('recommendationForm');
+
+    form.reset();
+
+    document.getElementById('recommendationId').value = '';
+
+    // Use SAVE endpoint
+    form.action = '/recommendations/save';
+
+    document.getElementById('recommendationModalTitle').textContent =
+        'Add Recommendation';
+
+    document.getElementById('recommendationModal')
+        .classList.add('active');
+}
+
+
+function editRecommendation(
+    id,
+    number,
+    department,
+    staff,
+    status,
+    closureDate,
+    description
+) {
+
+    const form = document.getElementById('recommendationForm');
+
+    // Use UPDATE endpoint
+    form.action = '/recommendations/update';
+
+    document.getElementById('recommendationId').value = id;
+    document.getElementById('recommendationNumber').value = number || '';
+    document.getElementById('responsibleDepartment').value = department || '';
+    document.getElementById('responsibleStaff').value = staff || '';
+    document.getElementById('recommendationStatus').value = status || '';
+    document.getElementById('recommendationClosureDate').value = closureDate || '';
+    document.getElementById('recommendationDescription').value = description || '';
+
+    document.getElementById('recommendationModalTitle').textContent =
+        'Edit Recommendation';
+
+    document.getElementById('recommendationModal')
+        .classList.add('active');
+}
+
+/* ---------------------------------------------------------
+   4. CLOSE RECOMMENDATION MODAL
+   --------------------------------------------------------- */
+
+function closeRecommendationModal() {
+
+    document.getElementById('recommendationModal')
+        .classList.remove('active');
+}
+
+
+/* ---------------------------------------------------------
+   5. DELETE RECOMMENDATION
+   --------------------------------------------------------- */
+
+function deleteRecommendation(id, investigationId) {
+
+    if (!confirm('Are you sure you want to delete this recommendation?')) {
+        return;
+    }
+
+    window.location.href =
+        '/recommendations/delete/' + id +
+        '?investigationId=' + encodeURIComponent(investigationId);
+}
+
+
 </script>
 
 </body>

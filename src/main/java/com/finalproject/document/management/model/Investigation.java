@@ -6,6 +6,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -31,6 +33,7 @@ public class Investigation {
     @JoinColumn(name = "report_id", nullable = false)
     @ToString.Exclude
     private Report report;
-
-
+    @OneToMany(mappedBy = "investigation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    private List<Recommendation> recommendationList = new ArrayList<>();
 }

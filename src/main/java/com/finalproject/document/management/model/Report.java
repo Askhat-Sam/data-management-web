@@ -94,4 +94,11 @@ public class Report {
     @ToString.Exclude
     private List<SagMeetingReview> sagMeetingReviews = new ArrayList<>();
 
+    @OneToMany(
+            mappedBy = "report",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<Indicator> spiList = new ArrayList<>();
+
 }

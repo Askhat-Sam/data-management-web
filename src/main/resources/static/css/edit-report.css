@@ -437,3 +437,130 @@
         padding: 10px;
     }
 }
+
+/* =====================================================
+   SPI SELECTION MODAL
+   ===================================================== */
+
+.spi-selection-card {
+    width: 95%;
+    max-width: 1100px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.spi-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--grid-border, #d5dce0);
+    margin-bottom: 12px;
+}
+
+.spi-tab {
+    padding: 10px 18px;
+    border: 1px solid #d5dce0;
+    border-bottom: none;
+    background: #edf1f3;
+    color: #344054;
+    cursor: pointer;
+    border-radius: 5px 5px 0 0;
+}
+
+.spi-tab.active {
+    background: #ffffff;
+    color: #1976a3;
+    font-weight: 600;
+}
+
+.spi-selection-content {
+    overflow-y: auto;
+    max-height: 65vh;
+    padding: 4px 10px;
+}
+
+.spi-group {
+    border: 1px solid #d5dce0;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.spi-group-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: none;
+    background: #edf0f2;
+    color: #344054;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.spi-group-header:hover {
+    background: #e3e9ec;
+}
+
+.spi-group-arrow {
+    transition: transform 0.2s ease;
+}
+
+.spi-group.collapsed .spi-group-arrow {
+    transform: rotate(-90deg);
+}
+
+.spi-group-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    padding: 12px;
+    background: #ffffff;
+}
+
+.spi-group.collapsed .spi-group-items {
+    display: none;
+}
+
+.spi-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #344054;
+    cursor: pointer;
+}
+
+.spi-option input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.spi-selection-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #e1e6e9;
+}
+
+.spi-selection-footer .form-actions {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .spi-group-items {
+        grid-template-columns: 1fr;
+    }
+
+    .spi-selection-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

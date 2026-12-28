@@ -2,6 +2,7 @@ package com.finalproject.document.management.controller;
 
 import com.finalproject.document.management.model.*;
 import com.finalproject.document.management.repository.interfaces.AuthorityNotificationRepository;
+import com.finalproject.document.management.repository.interfaces.IndicatorRepository;
 import com.finalproject.document.management.repository.interfaces.ReportRepository;
 import com.finalproject.document.management.repository.interfaces.SagMeetingReviewRepository;
 import org.springframework.stereotype.Controller;
@@ -20,13 +21,15 @@ public class ReportController {
     private final ReportRepository reportRepository;
     private final AuthorityNotificationRepository authorityNotificationRepository;
     private final SagMeetingReviewRepository sagMeetingReviewRepository;
+    private final IndicatorRepository indicatorRepository;
     private static final Logger LOGGER =
             Logger.getLogger(ReportController.class.getName());
 
-    public ReportController(ReportRepository reportRepository, AuthorityNotificationRepository authorityNotificationRepository, SagMeetingReviewRepository sagMeetingReviewRepository) {
+    public ReportController(ReportRepository reportRepository, AuthorityNotificationRepository authorityNotificationRepository, SagMeetingReviewRepository sagMeetingReviewRepository, IndicatorRepository indicatorRepository) {
         this.reportRepository = reportRepository;
         this.authorityNotificationRepository = authorityNotificationRepository;
         this.sagMeetingReviewRepository = sagMeetingReviewRepository;
+        this.indicatorRepository = indicatorRepository;
     }
 
     @GetMapping
@@ -158,6 +161,7 @@ public class ReportController {
         model.addAttribute("sagStatuses", SagStatus.values());
         model.addAttribute("reportStatuses", ReportStatus.values());
         model.addAttribute("reportTypes", ReportType.values());
+        model.addAttribute("indicators",indicatorRepository.findIndicatorsByReportId(report.getId()));
 
         return "report-edit";
     }

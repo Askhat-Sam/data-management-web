@@ -190,10 +190,74 @@
             <label>Risk Root Cause Group</label>
             <input type="text" th:field="*{riskRootCauseGroup}">
           </div>
-
-
-
         </div>
+
+          <div class="section-heading">
+            <h4 class="section-title">SPI</h4>
+
+            <button type="button"
+                    class="button button-primary"
+                    onclick="openIndicatorSelectionModal()">
+              + Add SPI
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="IndicatorTable">
+
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Indicator group</th>
+                <th>Indicator name</th>
+                <th>Indicator status</th>
+                <th>Indicator comment</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+
+              <tbody>
+              <tr th:each="indicator : ${indicators}"
+                  th:attr="data-spi-group=${indicator.indicatorGroup},
+             data-spi-name=${indicator.indicatorName}">
+
+                <td th:text="${indicator.id}"></td>
+
+                <td th:text="${indicator.indicatorGroup}"></td>
+                <td th:text="${indicator.indicatorName}"></td>
+                <td th:text="${indicator.indicatorStatus}"></td>
+                <td th:text="${indicator.indicatorComment}"></td>
+
+                <td>
+                  <button type="button"
+                          class="edit-button"
+                          th:attr="data-id=${indicator.id},
+                                   data-group=${indicator.indicatorGroup},
+                                   data-name=${indicator.indicatorName},
+                                   data-status=${indicator.indicatorStatus},
+                                   data-comment=${indicator.indicatorComment}"
+                          onclick="editIndicator(this)">
+                    Edit
+                  </button>
+
+                  <button type="button"
+                          class="delete-button"
+                          th:attr="onclick=|deleteIndicator(${indicator.id})|">
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(indicators)}">
+                <td colspan="7" class="empty-state">
+                  No indicator recorded.
+                </td>
+              </tr>
+
+              </tbody>
+            </table>
+          </div>
       </div>
 
       <!-- TAB 3: AUTHORITY NOTIFICATION -->
@@ -692,10 +756,602 @@
     </div>
   </div>
 
+  <!-- SPI MODAL -->
+  <div id="indicatorModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+
+        <h3 id="indicatorModalTitle">
+          Add Safety Performance Indicator
+        </h3>
+
+        <button type="button"
+                class="modal-close"
+                onclick="closeIndicatorModal()">
+          &times;
+        </button>
+
+      </div>
+
+      <form id="indicatorForm"
+            th:action="@{/indicators/save}"
+            method="post">
+
+        <input type="hidden"
+               name="id"
+               id="indicatorId">
+
+        <input type="hidden"
+               name="reportId"
+               th:value="${report.id}">
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label>Indicator Group</label>
+            <input type="text"
+                   name="indicatorGroup"
+                   id="indicatorGroup"
+                   required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Indicator Name</label>
+            <input type="text"
+                   name="indicatorName"
+                   id="indicatorName"
+                   required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Indicator Status</label>
+            <select name="indicatorStatus"
+                    id="indicatorStatus">
+              <option value="">-- Select Status --</option>
+              <option value="Active">Active</option>
+              <option value="Monitoring">Monitoring</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Indicator Comment</label>
+            <textarea name="indicatorComment"
+                      id="indicatorComment"
+                      rows="4"></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button type="button"
+                  class="button button-secondary"
+                  onclick="closeIndicatorModal()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="button button-primary">
+            Save SPI
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- SPI SELECTION MODAL -->
+  <div id="indicatorSelectionModal" class="modal-overlay">
+
+    <div class="modal-card spi-selection-card">
+
+      <div class="modal-header">
+        <h3>SPI Selection</h3>
+
+        <button type="button"
+                class="modal-close"
+                onclick="closeIndicatorSelectionModal()">
+          &times;
+        </button>
+      </div>
+
+      <form id="indicatorSelectionForm"
+            th:action="@{/indicators/save-selection}"
+            method="post">
+
+        <input type="hidden"
+               name="reportId"
+               th:value="${report.id}">
+
+        <!-- Category tabs -->
+        <div class="spi-tabs">
+          <button type="button"
+                  class="spi-tab active"
+                  data-category="CAMO"
+                  onclick="switchSPITab('CAMO', this)">
+            CAMO SPI
+          </button>
+
+          <button type="button"
+                  class="spi-tab"
+                  data-category="MAINTENANCE"
+                  onclick="switchSPITab('MAINTENANCE', this)">
+            MAINTENANCE SPI
+          </button>
+        </div>
+
+        <!-- Groups and checkboxes are generated by JavaScript -->
+        <div id="spiSelectionContent" class="spi-selection-content">
+        </div>
+
+        <!-- Selected count -->
+        <div class="spi-selection-footer">
+
+                <span id="spiSelectedCount">
+                    0 indicators selected
+                </span>
+
+          <div class="form-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    onclick="closeIndicatorSelectionModal()">
+              Cancel
+            </button>
+
+            <button type="submit"
+                    class="button button-primary">
+              Save Selection
+            </button>
+
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
 
 </main>
 
 <script>
+
+// =====================================================
+// SPI MASTER SELECTION CATALOGUE
+// =====================================================
+
+const SPI_CATALOG = {
+
+    CAMO: [
+        {
+            group: "RWY Excursion - precursors",
+            items: [
+                "Rejected take-off due to technical issues",
+                "Landing gear and reverse thrust malfunctions"
+            ]
+        },
+        {
+            group: "LOC - precursors",
+            items: [
+                "Control system failures",
+                "Dual system failures"
+            ]
+        },
+        {
+            group: "Serious technical issues",
+            items: [
+                "Engine-Factors/Issues",
+                "Failure of critical systems"
+            ]
+        },
+        {
+            group: "IFTB/diversion/flight plan change due to (minor) technical problem",
+            items: [
+                "IFTB/diversion/flight plan change due to (minor) technical problem"
+            ]
+        },
+        {
+            group: "Engineering Control failure",
+            items: [
+                "Airworthiness Directive (AD) / Mandatory Service Bulletin (SB) Irregularities",
+                "AMP and scheduled maintenance related non-compliances"
+            ]
+        },
+        {
+            group: "Occurrences caused by contracted MNT",
+            items: [
+                "Occurrences caused by contracted Base MNT",
+                "Occurrences caused by contracted Line MNT",
+                "Occurrences caused by OEM / component supplier"
+            ]
+        },
+        {
+            group: "ACFT/equipment damage [O]",
+            items: [
+                "ACFT/equipment damage [O]"
+            ]
+        },
+        {
+            group: "KC Engineering Audit Findings",
+            items: [
+                "Internal Audit Findings",
+                "External Audit Findings CAMO",
+                "Number of overdue findings",
+                "Base/Line MNT contractors Audit Findings"
+            ]
+        }
+    ],
+
+    MAINTENANCE: [
+        {
+            group: "MNT Personnel injuries (per 100 employees over a year) (O)",
+            items: [
+                "MNT Personnel injuries (per 100 employees over a year) (O)"
+            ]
+        },
+        {
+            group: "MNT Error Rate",
+            items: [
+                "Installation error",
+                "Servicing failure",
+                "Repair failure",
+                "Ground handling (marshalling, chocking, towing, dispatch) error",
+                "Other errors"
+            ]
+        },
+        {
+            group: "MNT Intentional Procedural Non-Compliance (IPNC) Rate",
+            items: [
+                "IPNC caused by MNT staff; (O)",
+                "IPNC caused by MNT supervision/control (O)"
+            ]
+        },
+        {
+            group: "EASA MOR rate",
+            items: [
+                "Average number of days to close EASA MOR"
+            ]
+        },
+        {
+            group: "Voluntary safety reports submitted (O)",
+            items: [
+                "Maintenance Safety Reports (MSRs) (O)",
+                "Hazards identified proactively (surveys, reviews, etc.) (O)",
+                "Non-safety reports"
+            ]
+        },
+        {
+            group: "Number of Audit findings (MNT controlled activities)",
+            items: [
+                "Internal Audit Findings (Part-145)",
+                "External Audit Findings MNT",
+                "Repeat Audit Findings Rate",
+                "Number of overdue findings (KC)"
+            ]
+        },
+        {
+            group: "Fatigue report rate received from MNT staff",
+            items: [
+                "Fatigue report rate received from MNT staff"
+            ]
+        },
+        {
+            group: "Number of Safety / Maintenance Notices to MNT staff",
+            items: [
+                "Number of Safety / Maintenance Notices to MNT staff"
+            ]
+        }
+    ]
+};
+
+
+// Keep track of selected indicators
+let selectedSPIs = new Map();
+
+let currentSPICategory = "CAMO";
+
+
+// =====================================================
+// OPEN SELECTION MODAL
+// =====================================================
+
+function openIndicatorSelectionModal() {
+
+    selectedSPIs.clear();
+
+    // Load indicators already linked to this report.
+    // These cannot be selected again.
+    document.querySelectorAll(
+        '#IndicatorTable tbody tr[data-spi-group]'
+    ).forEach(row => {
+
+        const key = JSON.stringify([
+            row.dataset.spiGroup,
+            row.dataset.spiName
+        ]);
+
+        selectedSPIs.set(key, {
+            group: row.dataset.spiGroup,
+            name: row.dataset.spiName,
+            existing: true
+        });
+    });
+
+    currentSPICategory = "CAMO";
+
+    renderSPISelection();
+
+    document.querySelectorAll('.spi-tab').forEach(tab => {
+        tab.classList.toggle(
+            'active',
+            tab.dataset.category === currentSPICategory
+        );
+    });
+
+    document.getElementById('indicatorSelectionModal')
+        .classList.add('active');
+}
+
+
+// =====================================================
+// SWITCH CAMO / MAINTENANCE TAB
+// =====================================================
+
+function switchSPITab(category, button) {
+
+    currentSPICategory = category;
+
+    document.querySelectorAll('.spi-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    renderSPISelection();
+}
+
+
+// =====================================================
+// RENDER SPI GROUPS AND CHECKBOXES
+// =====================================================
+
+function renderSPISelection() {
+
+    const container = document.getElementById(
+        'spiSelectionContent'
+    );
+
+    container.innerHTML = '';
+
+    const groups = SPI_CATALOG[currentSPICategory] || [];
+
+    groups.forEach((group, groupIndex) => {
+
+        const groupElement = document.createElement('div');
+        groupElement.className = 'spi-group';
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'spi-group-header';
+
+        const arrow = document.createElement('span');
+        arrow.className = 'spi-group-arrow';
+        arrow.textContent = '▼';
+
+        const title = document.createElement('span');
+        title.textContent = group.group;
+
+        header.appendChild(arrow);
+        header.appendChild(title);
+
+        header.addEventListener('click', () => {
+            groupElement.classList.toggle('collapsed');
+        });
+
+        const itemsContainer = document.createElement('div');
+        itemsContainer.className = 'spi-group-items';
+
+        group.items.forEach(item => {
+
+            const key = JSON.stringify([
+                group.group,
+                item
+            ]);
+
+            const label = document.createElement('label');
+            label.className = 'spi-option';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+
+            const existing = selectedSPIs.get(key);
+
+            checkbox.checked = !!existing;
+
+            checkbox.disabled = !!existing?.existing;
+
+            checkbox.addEventListener('change', () => {
+
+                if (checkbox.checked) {
+
+                    selectedSPIs.set(key, {
+                        group: group.group,
+                        name: item,
+                        existing: false
+                    });
+
+                } else {
+
+                    selectedSPIs.delete(key);
+                }
+
+                updateSPISelectedCount();
+            });
+
+            const text = document.createElement('span');
+            text.textContent = item;
+
+            label.appendChild(checkbox);
+            label.appendChild(text);
+
+            itemsContainer.appendChild(label);
+        });
+
+        groupElement.appendChild(header);
+        groupElement.appendChild(itemsContainer);
+
+        container.appendChild(groupElement);
+    });
+
+    updateSPISelectedCount();
+}
+
+
+// =====================================================
+// UPDATE SELECTED COUNT
+// =====================================================
+
+function updateSPISelectedCount() {
+
+    const newCount = Array.from(selectedSPIs.values())
+        .filter(item => !item.existing)
+        .length;
+
+    document.getElementById('spiSelectedCount').textContent =
+        newCount + ' new indicator(s) selected';
+}
+
+
+// =====================================================
+// CLOSE SELECTION MODAL
+// =====================================================
+
+function closeIndicatorSelectionModal() {
+
+    document.getElementById('indicatorSelectionModal')
+        .classList.remove('active');
+}
+
+
+// =====================================================
+// SUBMIT SELECTED SPI RECORDS
+// =====================================================
+
+document.getElementById('indicatorSelectionForm')
+    .addEventListener('submit', function(event) {
+
+        const newIndicators = Array.from(selectedSPIs.values())
+            .filter(item => !item.existing);
+
+        if (newIndicators.length === 0) {
+
+            event.preventDefault();
+
+            alert('Please select at least one new SPI.');
+
+            return;
+        }
+
+        // Remove hidden fields from a previous submission
+        this.querySelectorAll('.spi-hidden-field')
+            .forEach(field => field.remove());
+
+        newIndicators.forEach(item => {
+
+            const groupInput = document.createElement('input');
+            groupInput.type = 'hidden';
+            groupInput.name = 'indicatorGroups';
+            groupInput.value = item.group;
+            groupInput.className = 'spi-hidden-field';
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'hidden';
+            nameInput.name = 'indicatorNames';
+            nameInput.value = item.name;
+            nameInput.className = 'spi-hidden-field';
+
+            this.appendChild(groupInput);
+            this.appendChild(nameInput);
+        });
+    });
+
+// Open modal for adding a new SPI
+function openIndicatorModal() {
+
+    const form = document.getElementById('indicatorForm');
+
+    form.reset();
+
+    // Empty ID means CREATE
+    document.getElementById('indicatorId').value = '';
+
+    // Set SAVE endpoint
+    form.action = '/indicators/save';
+
+    document.getElementById('indicatorModalTitle').textContent =
+        'Add Safety Performance Indicator';
+
+    document.getElementById('indicatorModal').classList.add('active');
+}
+
+
+// Open modal for editing an existing SPI
+function editIndicator(button) {
+
+    const form = document.getElementById('indicatorForm');
+
+    // Existing database ID means UPDATE
+    document.getElementById('indicatorId').value =
+        button.dataset.id;
+
+    document.getElementById('indicatorGroup').value =
+        button.dataset.group || '';
+
+    document.getElementById('indicatorName').value =
+        button.dataset.name || '';
+
+    document.getElementById('indicatorStatus').value =
+        button.dataset.status || '';
+
+    document.getElementById('indicatorComment').value =
+        button.dataset.comment || '';
+
+    // Set UPDATE endpoint
+    form.action = '/indicators/update';
+
+    document.getElementById('indicatorModalTitle').textContent =
+        'Edit Safety Performance Indicator';
+
+    document.getElementById('indicatorModal').classList.add('active');
+}
+
+
+// Close SPI modal
+function closeIndicatorModal() {
+
+    document.getElementById('indicatorModal').classList.remove('active');
+}
+
+
+// Delete SPI
+function deleteIndicator(id) {
+
+    if (!confirm('Are you sure you want to delete this SPI?')) {
+        return;
+    }
+
+    const reportId = document.querySelector(
+        '#indicatorForm [name="reportId"]'
+    ).value;
+
+    window.location.href =
+        '/indicators/delete/' + id + '?reportId=' + reportId;
+}
 
 function openInvestigationModal(reportId) {
 

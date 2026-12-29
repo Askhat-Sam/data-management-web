@@ -1,0 +1,7 @@
+1. General module
+2. Reporting module
+2.1 When clicking SAVE button the the list of added SPIs is cleared. SAVE button should nto affect the content of indicatorsList field. 
+3. Investigation module
+4. Recommenadtion module
+5. Taxonomy module
+6.

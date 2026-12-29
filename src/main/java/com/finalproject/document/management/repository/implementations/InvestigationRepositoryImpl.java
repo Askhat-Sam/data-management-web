@@ -15,6 +15,19 @@ import java.util.Optional;
 public class InvestigationRepositoryImpl implements InvestigationRepository {
     @PersistenceContext
     private EntityManager entityManager;
+
+@Override
+    public boolean existsByReportId(Long reportId) {
+
+        Long count = entityManager.createQuery(
+                        "SELECT COUNT(i) FROM Investigation i " +
+                                "WHERE i.report.id = :reportId",
+                        Long.class)
+                .setParameter("reportId", reportId)
+                .getSingleResult();
+
+        return count > 0;
+    }
     @Override
     public List<Investigation> findAll() {
         return entityManager

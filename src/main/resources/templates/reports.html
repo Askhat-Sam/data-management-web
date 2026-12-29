@@ -38,6 +38,38 @@
     )}"></div>
 
 
+    <!-- =================================================
+         SUCCESS / ERROR MESSAGES
+         ================================================= -->
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger alert-dismissible fade show mt-3"
+         role="alert">
+
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <span th:text="${errorMessage}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success alert-dismissible fade show mt-3"
+         role="alert">
+
+        <i class="bi bi-check-circle me-2"></i>
+        <span th:text="${successMessage}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+
     <section class="table-card">
 
         <!-- =================================================
@@ -219,8 +251,8 @@
 
 
                     <!-- Report type -->
-                    <td th:text="${report.kindOfReport}"
-                        th:title="${report.kindOfReport}">
+                    <td th:text="${report.kindOfReport.description}"
+                        th:title="${report.kindOfReport.description}">
                         Safety Report
                     </td>
 

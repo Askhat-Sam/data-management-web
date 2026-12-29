@@ -75,6 +75,16 @@
         <!-- Risk management -->
         <div class="sidebar-section">
 
+            <a th:href="@{/taxonomies}"
+               class="sidebar-link"
+               th:classappend="${#strings.startsWith(currentUri, '/taxonomies')} ? ' active' : ''"
+               title="Hazard taxonomy">
+
+                <i class="bi bi-diagram-3 nav-icon"></i>
+                <span class="nav-label">Hazard taxonomy</span>
+
+            </a>
+
             <a th:href="@{/bowtie}"
                class="sidebar-link"
                th:classappend="${#strings.startsWith(currentUri, '/bowtie')} ? ' active' : ''"

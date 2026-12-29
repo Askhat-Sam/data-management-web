@@ -65,8 +65,9 @@ public class Report {
     @Enumerated(EnumType.STRING)
     @Column(name = "report_status")
     private ReportStatus reportStatus;
+    @Enumerated(EnumType.STRING)
     @Column(name = "kind_of_report")
-    private String kindOfReport;
+    private ReportType kindOfReport;
 
     @Column(name = "event_group")
     private String eventGroup;

@@ -1,0 +1,576 @@
+
+/* =====================================================
+   TAXONOMIES PAGE
+   ===================================================== */
+
+.taxonomies-panel {
+    width: 100%;
+    padding: 0;
+}
+
+/* =====================================================
+   TOOLBAR
+   ===================================================== */
+
+.fx-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.fx-search-controls,
+.fx-action-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fx-search-box,
+.fx-column-select {
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid #d6dee3;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #344e46;
+    font-size: 13px;
+    outline: none;
+}
+
+.fx-search-box {
+    width: 250px;
+}
+
+.fx-column-select {
+    min-width: 145px;
+    cursor: pointer;
+}
+
+.fx-search-box:focus,
+.fx-column-select:focus {
+    border-color: #829b8d;
+    box-shadow: 0 0 0 2px rgba(130, 155, 141, 0.15);
+}
+
+.fx-toolbar-button {
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid #d6dee3;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #344e46;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.fx-toolbar-button:hover {
+    background: #edf2f5;
+    border-color: #b8c6cc;
+}
+
+.fx-toolbar-button i {
+    margin-right: 5px;
+}
+
+.fx-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid #344e46;
+    border-radius: 5px;
+    background: #344e46;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.fx-add-button:hover {
+    background: #263d36;
+    color: #ffffff;
+}
+
+/* =====================================================
+   TABLE CONTAINER
+   ===================================================== */
+
+.fx-grid-container {
+    width: 100%;
+    overflow: auto;
+    background: #ffffff;
+    border: 1px solid #e1e7eb;
+    border-radius: 6px;
+}
+
+/* =====================================================
+   TAXONOMY TABLE
+   ===================================================== */
+
+.fx-table {
+    width: 100%;
+    min-width: 1450px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 13px;
+    color: #344e46;
+}
+
+.fx-table thead th {
+    position: relative;
+    height: 42px;
+    padding: 10px 12px;
+    background: #edf2f5;
+    color: #526873;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border: none;
+    border-bottom: 1px solid #dfe6ea;
+    user-select: none;
+}
+
+.fx-table tbody td {
+    padding: 11px 12px;
+    height: 42px;
+    border: none;
+    border-bottom: 1px solid #edf0f2;
+    vertical-align: middle;
+    background: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fx-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fx-table tbody tr:hover td {
+    background: #f7f9f8;
+}
+
+/* ID column */
+
+.fx-table tbody td:first-child {
+    color: #788991;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Type column */
+
+.fx-table tbody td:nth-child(2) {
+    font-weight: 600;
+}
+
+/* Description column */
+
+.fx-table tbody td:nth-child(3) {
+    white-space: normal;
+    line-height: 1.45;
+}
+
+/* Relationship columns */
+
+.fx-table tbody td:nth-child(6),
+.fx-table tbody td:nth-child(7),
+.fx-table tbody td:nth-child(8) {
+    color: #647a70;
+    font-size: 12px;
+}
+
+/* Frequency map */
+
+.fx-table tbody td:nth-child(9) {
+    color: #788991;
+    font-size: 11px;
+}
+
+/* Actions */
+
+.fx-table tbody td:last-child {
+    text-align: center;
+    overflow: visible;
+}
+
+.fx-table tbody td:last-child .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #d6dee3;
+    border-radius: 4px;
+    color: #526873;
+    background: #ffffff;
+}
+
+.fx-table tbody td:last-child .btn:hover {
+    background: #edf2f5;
+    border-color: #aab9c0;
+    color: #344e46;
+}
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.fx-table tbody tr.empty-state td {
+    height: 150px;
+    text-align: center;
+    color: #829198;
+    background: #ffffff;
+    white-space: normal;
+}
+
+.fx-table tbody tr.empty-state:hover td {
+    background: #ffffff;
+}
+
+.fx-table tbody tr.empty-state i {
+    color: #aab8bd;
+}
+
+/* =====================================================
+   COLUMN RESIZER
+   ===================================================== */
+
+.fx-table thead th {
+    position: relative;
+}
+
+.fx-column-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+    z-index: 2;
+}
+
+.fx-column-resizer:hover,
+.fx-column-resizer.active {
+    background: rgba(82, 104, 115, 0.25);
+}
+
+body.fx-resizing {
+    cursor: col-resize !important;
+    user-select: none;
+}
+
+/* =====================================================
+   ADD TAXONOMY MODAL
+   ===================================================== */
+
+#addTaxonomyModal .modal-content {
+    border: 1px solid #e1e7eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(30, 50, 45, 0.12);
+}
+
+#addTaxonomyModal .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #e8edef;
+}
+
+#addTaxonomyModal .modal-title {
+    color: #344e46;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#addTaxonomyModal .modal-header small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+#addTaxonomyModal .modal-body {
+    padding: 22px;
+}
+
+#addTaxonomyModal .modal-body h6 {
+    color: #526873;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#addTaxonomyModal .form-label {
+    margin-bottom: 6px;
+    color: #526873;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#addTaxonomyModal .form-control,
+#addTaxonomyModal .form-select {
+    min-height: 37px;
+    border: 1px solid #d6dee3;
+    border-radius: 5px;
+    color: #344e46;
+    font-size: 13px;
+}
+
+#addTaxonomyModal textarea.form-control {
+    min-height: 85px;
+    resize: vertical;
+}
+
+#addTaxonomyModal .form-control:focus,
+#addTaxonomyModal .form-select:focus {
+    border-color: #829b8d;
+    box-shadow: 0 0 0 2px rgba(130, 155, 141, 0.15);
+}
+
+#addTaxonomyModal .modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid #e8edef;
+}
+
+#addTaxonomyModal .modal-footer .btn {
+    min-height: 36px;
+    padding: 0 15px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+#addTaxonomyModal .btn-primary {
+    background: #344e46;
+    border-color: #344e46;
+}
+
+#addTaxonomyModal .btn-primary:hover {
+    background: #263d36;
+    border-color: #263d36;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .fx-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .fx-search-controls {
+        flex-wrap: wrap;
+    }
+
+    .fx-search-box {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .fx-column-select {
+        flex: 1;
+    }
+
+    .fx-action-controls {
+        justify-content: flex-end;
+    }
+
+    #addTaxonomyModal .modal-dialog {
+        margin: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   ADD TAXONOMY MODAL - COMPLETE STYLING
+   ===================================================== */
+
+#addTaxonomyModal .modal-dialog {
+    max-width: 850px;
+}
+
+#addTaxonomyModal .modal-content {
+    background: #ffffff;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+#addTaxonomyModal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: #f5f7f7;
+    border-bottom: 1px solid #e1e7eb;
+}
+
+#addTaxonomyModal .modal-title {
+    margin: 0;
+    color: #344e46;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#addTaxonomyModal .modal-header small {
+    display: block;
+    margin-top: 5px;
+    color: #849198;
+    font-size: 12px;
+}
+
+#addTaxonomyModal .modal-body {
+    padding: 24px;
+    background: #ffffff;
+}
+
+#addTaxonomyModal .modal-body h6 {
+    margin-bottom: 16px;
+    color: #344e46;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+#addTaxonomyModal .modal-body p {
+    color: #829198;
+    font-size: 12px;
+}
+
+#addTaxonomyModal .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #526873;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#addTaxonomyModal .form-control,
+#addTaxonomyModal .form-select {
+    width: 100%;
+    min-height: 39px;
+    padding: 8px 11px;
+    border: 1px solid #d9e1e5;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #344e46;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+#addTaxonomyModal textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#addTaxonomyModal .form-control::placeholder {
+    color: #aab5ba;
+}
+
+#addTaxonomyModal .form-control:focus,
+#addTaxonomyModal .form-select:focus {
+    border-color: #829b8d;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(130, 155, 141, 0.13);
+}
+
+#addTaxonomyModal .form-control.is-invalid {
+    border-color: #dc6b6b;
+}
+
+#addTaxonomyModal hr {
+    margin: 24px 0;
+    border-color: #e5eaed;
+    opacity: 1;
+}
+
+#addTaxonomyModal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 24px;
+    background: #f8f9f9;
+    border-top: 1px solid #e1e7eb;
+}
+
+#addTaxonomyModal .modal-footer .btn {
+    min-height: 37px;
+    padding: 7px 16px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#addTaxonomyModal .btn-primary {
+    color: #ffffff;
+    background: #344e46;
+    border: 1px solid #344e46;
+}
+
+#addTaxonomyModal .btn-primary:hover {
+    background: #263d36;
+    border-color: #263d36;
+}
+
+#addTaxonomyModal .btn-outline-secondary {
+    color: #526873;
+    background: #ffffff;
+    border: 1px solid #d6dee3;
+}
+
+#addTaxonomyModal .btn-outline-secondary:hover {
+    background: #edf2f5;
+}
+
+#addTaxonomyModal .btn-close {
+    opacity: 0.55;
+}
+
+#addTaxonomyModal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Modal backdrop */
+
+.modal-backdrop.show {
+    opacity: 0.45;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    #addTaxonomyModal .modal-dialog {
+        margin: 10px;
+    }
+
+    #addTaxonomyModal .modal-body {
+        padding: 18px;
+    }
+
+    #addTaxonomyModal .modal-header,
+    #addTaxonomyModal .modal-footer {
+        padding: 15px 18px;
+    }
+}
+
+#addTaxonomyModal:not(.show) {
+    display: none;
+}
+
+#addTaxonomyModal.show {
+    display: block;
+}
+

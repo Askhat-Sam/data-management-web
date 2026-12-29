@@ -1,13 +1,11 @@
 package com.finalproject.document.management.controller;
 
 import com.finalproject.document.management.model.*;
-import com.finalproject.document.management.repository.interfaces.AuthorityNotificationRepository;
-import com.finalproject.document.management.repository.interfaces.IndicatorRepository;
-import com.finalproject.document.management.repository.interfaces.ReportRepository;
-import com.finalproject.document.management.repository.interfaces.SagMeetingReviewRepository;
+import com.finalproject.document.management.repository.interfaces.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,14 +20,17 @@ public class ReportController {
     private final AuthorityNotificationRepository authorityNotificationRepository;
     private final SagMeetingReviewRepository sagMeetingReviewRepository;
     private final IndicatorRepository indicatorRepository;
+
+    private final InvestigationRepository investigationRepository;
     private static final Logger LOGGER =
             Logger.getLogger(ReportController.class.getName());
 
-    public ReportController(ReportRepository reportRepository, AuthorityNotificationRepository authorityNotificationRepository, SagMeetingReviewRepository sagMeetingReviewRepository, IndicatorRepository indicatorRepository) {
+    public ReportController(ReportRepository reportRepository, AuthorityNotificationRepository authorityNotificationRepository, SagMeetingReviewRepository sagMeetingReviewRepository, IndicatorRepository indicatorRepository, InvestigationRepository investigationRepository) {
         this.reportRepository = reportRepository;
         this.authorityNotificationRepository = authorityNotificationRepository;
         this.sagMeetingReviewRepository = sagMeetingReviewRepository;
         this.indicatorRepository = indicatorRepository;
+        this.investigationRepository = investigationRepository;
     }
 
     @GetMapping
@@ -126,13 +127,41 @@ public class ReportController {
     }
 
     @PostMapping("/update")
-    public String updateReport(@ModelAttribute Report report) {
+    public String updateReport(@ModelAttribute Report submittedReport) {
 
-//        report.setAuthorityNotifications(new ArrayList<>());
+        Report existingReport =
+                reportRepository.findById(submittedReport.getId());
 
-        reportRepository.update(report);
+        if (existingReport == null) {
+            return "redirect:/reports";
+        }
 
-        return "redirect:/reports";
+        // Update scalar fields
+        existingReport.setReportId(submittedReport.getReportId());
+        existingReport.setReportDate(submittedReport.getReportDate());
+        existingReport.setSubject(submittedReport.getSubject());
+        existingReport.setAircraftRegistration(submittedReport.getAircraftRegistration());
+        existingReport.setRiskLevel(submittedReport.getRiskLevel());
+        existingReport.setInvestigationId(submittedReport.getInvestigationId());
+        existingReport.setReportText(submittedReport.getReportText());
+        existingReport.setResponsible(submittedReport.getResponsible());
+        existingReport.setAirportOfOccurrence(submittedReport.getAirportOfOccurrence());
+        existingReport.setComment(submittedReport.getComment());
+        existingReport.setFeedback(submittedReport.getFeedback());
+        existingReport.setRiskRootCause(submittedReport.getRiskRootCause());
+        existingReport.setRiskRootCauseGroup(submittedReport.getRiskRootCauseGroup());
+        existingReport.setReportStatus(submittedReport.getReportStatus());
+        existingReport.setKindOfReport(submittedReport.getKindOfReport());
+        existingReport.setEventGroup(submittedReport.getEventGroup());
+        existingReport.setEventType(submittedReport.getEventType());
+        existingReport.setSagStatus(submittedReport.getSagStatus());
+        existingReport.setRootCause(submittedReport.getRootCause());
+        existingReport.setCorrectiveActions(submittedReport.getCorrectiveActions());
+        existingReport.setPreventiveActions(submittedReport.getPreventiveActions());
+
+        reportRepository.update(existingReport);
+
+        return "redirect:/reports/edit/" + existingReport.getId();
     }
 
 
@@ -166,9 +195,39 @@ public class ReportController {
         return "report-edit";
     }
 
-    @PostMapping("delete/{id}")
-    public String deleteReport(@PathVariable Long id){
+
+
+    @PostMapping("/delete/{id}")
+    public String deleteReport(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        Report report = reportRepository.findById(id);
+
+        if (report == null) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage", "Report not found.");
+            return "redirect:/reports";
+        }
+
+        // Check whether an investigation references this report
+        if (investigationRepository.existsByReportId(id)) {
+
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Deletion prohibited: this report is linked to an investigation."
+            );
+
+            return "redirect:/reports";
+        }
+
         reportRepository.delete(id);
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Report successfully deleted."
+        );
+
         return "redirect:/reports";
     }
 

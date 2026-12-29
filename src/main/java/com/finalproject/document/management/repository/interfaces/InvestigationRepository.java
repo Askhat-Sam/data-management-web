@@ -20,4 +20,6 @@ public interface InvestigationRepository {
     Optional<Investigation> findByIdWithReport(Long id);
 
     Optional<Investigation> findByIdWithRecommendations(Long id);
+
+    boolean existsByReportId(Long id);
 }
